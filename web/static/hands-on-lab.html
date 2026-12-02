@@ -2212,7 +2212,7 @@ agy"></pre>
 ⚠️ 플랫폼 Skill 미설치 — 설치를 진행할까요?</div>
         </div>
         <p style="margin:6px 0 8px;font-size:13px;color:var(--ink-muted);">
-          💬 <strong>자연어 프롬프트로도 동일하게 실행</strong>: <code data-auto-tpl="1">"이 {{TARGET_LABEL}} 환경의 필수 도구와 Google Cloud 플랫폼 스킬 설치 상태를 doctor로 점검해줘."</code>
+          💬 <strong>자연어 프롬프트로도 동일하게 실행</strong>: <code data-auto-tpl="1">"{{TARGET_LABEL}} 실습에 필요한 도구와 스킬이 잘 설치돼 있는지 점검해줘."</code>
         </p>
         <p style="margin:10px 0 6px;"><strong>② 미설치 플랫폼 스킬 설치 여부를 물어보면 동의해서 설치를 진행합니다:</strong></p>
         <div class="code-wrap prompt-card">
@@ -2220,7 +2220,7 @@ agy"></pre>
             <span class="code-label">Antigravity CLI &gt; reply · ② 미설치 플랫폼 스킬 설치 동의</span>
             <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
           </div>
-          <pre class="code-pre" data-tpl="네, 미설치된 플랫폼 스킬을 설치해줘."></pre>
+          <pre class="code-pre" data-tpl="네, 없는 스킬들 설치해줘."></pre>
           <div class="code-output">📦 플랫폼 Skill 설치 (사용자 요청): ...
 ✅ 설치 완료 → ~/.gemini/skills  (완료 확인 후 /exit 로 터미널 복귀)</div>
         </div>
@@ -2468,7 +2468,7 @@ agy"></pre>
           <pre class="code-pre" data-tpl="/prod-ready-scan {{TARGET_KEY}}"></pre>
         </div>
         <p style="margin:6px 0 0;font-size:13px;color:var(--ink-muted);">
-          💬 <strong>자연어 프롬프트로도 동일하게 실행</strong>: <code data-auto-tpl="1">"현재 프로젝트를 {{TARGET_LABEL}} 기준으로 파일 수정 없이 진단해서 체크리스트 v4 결과를 표로 보여줘."</code>
+          💬 <strong>자연어 프롬프트로도 동일하게 실행</strong>: <code data-auto-tpl="1">"이 에이전트 프로젝트가 {{TARGET_LABEL}} 운영 준비가 잘 돼 있는지 수정 없이 진단만 해줘."</code>
         </p>
 
         <details class="faq" style="margin-top:12px;">
@@ -2596,28 +2596,28 @@ agy"></pre>
             <span class="code-label">Antigravity CLI &gt; slash command · ② Cloud Run 핵심 항목 선택 &amp; 순차 반영</span>
             <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
           </div>
-          <pre class="code-pre" data-tpl="/prod-ready-fix cloud_run — CR-RS1, CR-ID2, CR-ID3, CR-DO1, COMMON-DO2 항목별로 diff 확인받으면서 순차 반영해줘"></pre>
+          <pre class="code-pre" data-tpl="/prod-ready-fix cloud_run CR-RS1, CR-ID2, CR-ID3, CR-DO1, COMMON-DO2"></pre>
         </div>
         <div class="code-wrap prompt-card track-only" data-track="agent_runtime">
           <div class="code-head">
             <span class="code-label">Antigravity CLI &gt; slash command · ② Agent Runtime 핵심 항목 선택 &amp; 순차 반영</span>
             <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
           </div>
-          <pre class="code-pre" data-tpl="/prod-ready-fix agent_runtime — AR-ID1, AR-ID2, COMMON-DO2 (장기 기억 원하면 AR-RS2 포함) 항목별로 diff 확인받으면서 순차 반영해줘"></pre>
+          <pre class="code-pre" data-tpl="/prod-ready-fix agent_runtime AR-ID1, AR-ID2, COMMON-DO2"></pre>
         </div>
         <div class="code-wrap prompt-card track-only" data-track="gke">
           <div class="code-head">
             <span class="code-label">Antigravity CLI &gt; slash command · ② GKE 핵심 항목 선택 &amp; 순차 반영</span>
             <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
           </div>
-          <pre class="code-pre" data-tpl="/prod-ready-fix gke — GKE-RS1, GKE-RS3, GKE-ID1, GKE-ID2, GKE-DO1, COMMON-DO2 항목별로 diff 확인받으면서 순차 반영해줘"></pre>
+          <pre class="code-pre" data-tpl="/prod-ready-fix gke GKE-RS1, GKE-RS3, GKE-ID1, GKE-ID2, GKE-DO1, COMMON-DO2"></pre>
         </div>
 
         <p style="margin-top:8px;font-size:13px;color:var(--ink-muted);">
           💬 <strong>자연어 프롬프트로도 동일하게 실행</strong>:
-          <span class="track-only" data-track="cloud_run"><code>"방금 진단에서 미충족·보완으로 나온 CR-RS1, CR-ID2, CR-ID3, CR-DO1, COMMON-DO2 를 1개씩 diff 확인받으면서 적용해줘."</code> <em>(장기 기억까지 체험하려면 <code>CR-RS2</code> 추가)</em></span>
-          <span class="track-only" data-track="agent_runtime"><code>"방금 진단에서 미충족·보완으로 나온 AR-ID1, AR-ID2, COMMON-DO2 (원하면 AR-RS2 포함) 를 1개씩 diff 확인받으면서 적용해줘."</code></span>
-          <span class="track-only" data-track="gke"><code>"방금 진단에서 미충족·보완으로 나온 GKE-RS1, GKE-RS3, GKE-ID1, GKE-ID2, GKE-DO1, COMMON-DO2 를 1개씩 diff 확인받으면서 적용해줘."</code> <em>(장기 기억까지 체험하려면 <code>GKE-RS2</code> 추가)</em></span>
+          <span class="track-only" data-track="cloud_run"><code>"방금 나온 항목 중 영속 세션, 최소 권한, Agent Registry, 프롬프트 미기록, 평가 게이트를 하나씩 확인하면서 반영해줘."</code> <em>(장기 기억까지 체험하려면 "장기 기억도 포함해줘" 추가)</em></span>
+          <span class="track-only" data-track="agent_runtime"><code>"방금 나온 항목 중 최소 권한, Agent Registry, 평가 게이트를 하나씩 확인하면서 반영해줘."</code> <em>(장기 기억까지 체험하려면 "장기 기억도 포함해줘" 추가)</em></span>
+          <span class="track-only" data-track="gke"><code>"방금 나온 항목 중 영속 세션, 무중단 종료, 최소 권한, Agent Registry, 프롬프트 미기록, 평가 게이트를 하나씩 확인하면서 반영해줘."</code> <em>(장기 기억까지 체험하려면 "장기 기억도 포함해줘" 추가)</em></span>
         </p>
 
         <div class="callout callout-blue" style="margin-top:10px;">
@@ -2629,10 +2629,10 @@ agy"></pre>
           <summary>🚀 심화 선택 체험 (Optional) — Agent Substrate · Agent Gateway · Model Armor까지 해보고 싶다면?</summary>
           <div class="faq-body">
             <div class="track-only" data-track="gke">
-              <p><strong>GKE Standard &ge; 1.37 + Agent Substrate (<code>GKE-SF1</code> · <code>GKE-RS4</code>)</strong>: AI 생성 코드 격리 및 유휴 일시정지·복원(<code>ate.dev/v1</code>)을 체험하려면 아래 명령으로 실행하세요. (Autopilot 스캐폴딩을 자동으로 <strong>GKE Standard &ge; 1.37 Rapid + <code>n2-standard-4</code></strong>로 전환합니다 · 클러스터/컨트롤 플레인 설치 포함 약 25~30분 소요, Cloud Shell 5GB 디스크 제약으로 로컬 머신 권장)</p>
+              <p><strong>GKE Standard &ge; 1.37 + Agent Substrate (<code>GKE-SF1</code> · <code>GKE-RS4</code>)</strong>: AI 생성 코드 격리 및 유휴 일시정지·복원(<code>ate.dev/v1</code>)을 체험하려면 아래처럼 요청하세요. (Autopilot 스캐폴딩을 자동으로 <strong>GKE Standard &ge; 1.37 Rapid + <code>n2-standard-4</code></strong>로 전환합니다 · 클러스터/컨트롤 플레인 설치 포함 약 25~30분 소요, Cloud Shell 5GB 디스크 제약으로 로컬 머신 권장)</p>
               <div class="code-wrap" style="margin-top:6px;">
-                <div class="code-head"><span class="code-label">Antigravity CLI &gt; 심화 커맨드 (GKE Standard + Agent Substrate)</span><button class="copy-btn" onclick="copyCodeBlock(this)">복사</button></div>
-                <pre class="code-pre" data-tpl="/prod-ready-fix gke — GKE-RS1, GKE-RS2, GKE-RS3, GKE-RS4, GKE-ID1, GKE-ID2, GKE-SF1, GKE-DO1, COMMON-DO2 를 GKE Standard >= 1.37 + agent_substrate 모드로 전환해서 순차 반영해줘"></pre>
+                <div class="code-head"><span class="code-label">Antigravity CLI &gt; 심화 요청 (GKE Standard + Agent Substrate)</span><button class="copy-btn" onclick="copyCodeBlock(this)">복사</button></div>
+                <pre class="code-pre" data-tpl="GKE Standard 클러스터로 전환해서 Agent Substrate(코드 격리 · 유휴 일시정지/복원)까지 같이 적용해줘."></pre>
               </div>
               <p style="margin-top:8px;font-size:13px;color:var(--ink-muted);"><em>(외부 MCP/API 호출 통제가 필요하면 <code>GKE-SF2</code> Agent Gateway for GKE도 선택할 수 있습니다 · Step 1-3 선택 9개 API 필요)</em></p>
             </div>
@@ -2702,7 +2702,7 @@ agy"></pre>
 📄 READINESS_REPORT.md / READINESS_REPORT.html 생성 완료</div>
         </div>
         <p style="margin:6px 0 0;font-size:13px;color:var(--ink-muted);">
-          💬 <strong>자연어 프롬프트로도 동일하게 실행</strong>: <code data-auto-tpl="1">"방금 반영한 {{TARGET_LABEL}} 프로젝트의 uv.lock을 동기화하고 최종 재검사 후 READINESS_REPORT.md / .html 리포트를 생성해줘."</code>
+          💬 <strong>자연어 프롬프트로도 동일하게 실행</strong>: <code>"지금 상태로 최종 점검하고 리포트 만들어줘."</code>
         </p>
 
         <div class="step-footer">
@@ -2756,7 +2756,7 @@ agy"></pre>
             <span class="code-label" data-auto-tpl="1">Antigravity CLI &gt; prompt · ④ 인프라 BP 점검 (Option)</span>
             <button class="copy-btn" onclick="copyCodeBlock(this)">프롬프트 복사</button>
           </div>
-          <pre class="code-pre" data-tpl="설치된 Google Cloud 플랫폼 스킬로 이 {{TARGET_LABEL}} 환경의 일반 인프라 설정도 이어서 점검해줘."></pre>
+          <pre class="code-pre" data-tpl="{{TARGET_LABEL}} 인프라 설정에 추가로 보완할 부분이 있는지도 같이 봐줘."></pre>
         </div>
 
         <p style="margin-top:10px;font-size:13.5px;color:var(--ink-muted);">
@@ -2794,7 +2794,7 @@ agy"></pre>
               <span class="code-label">Antigravity CLI &gt; prompt · Cloud Run Terraform 프로비저닝 &amp; 배포</span>
               <button class="copy-btn" onclick="copyCodeBlock(this)">프롬프트 복사</button>
             </div>
-            <pre class="code-pre" data-tpl="{{PROMPT_PROJECT}}, 리전 {{REGION}} 기준으로 이 프로젝트의 Terraform 인프라를 프로비저닝하고 Cloud Run에 배포해줘. 실행할 명령어를 먼저 요약하고 내 승인 후 진행해줘."></pre>
+            <pre class="code-pre" data-tpl="{{PROMPT_PROJECT}}, 리전 {{REGION}}에 이 에이전트를 Cloud Run으로 배포해줘. 실행할 내용을 먼저 요약하고 내 승인 후 진행해줘."></pre>
           </div>
           <details class="faq" style="margin-top:8px;">
             <summary>💻 직접 터미널에서 실행하고 싶다면? (Terraform + <code>agents-cli deploy</code> 명령어)</summary>
@@ -2827,7 +2827,7 @@ agents-cli deploy --project={{PROJECT_ID}} --region={{REGION}} --no-confirm-proj
               <span class="code-label">Antigravity CLI &gt; prompt · Cloud Run 배포 동작 종합 검증</span>
               <button class="copy-btn" onclick="copyCodeBlock(this)">프롬프트 복사</button>
             </div>
-            <pre class="code-pre" data-tpl="방금 Cloud Run({{PROMPT_PROJECT_SHORT}} / {{REGION}})에 배포한 에이전트가 체크리스트 적용 항목대로 실제 잘 동작하는지 종합 검증하고 결과를 표로 정리해줘."></pre>
+            <pre class="code-pre" data-tpl="방금 Cloud Run({{PROMPT_PROJECT_SHORT}} / {{REGION}})에 배포한 에이전트가 잘 동작하고 설정도 제대로 적용됐는지 확인해서 표로 정리해줘."></pre>
           </div>
           <details class="faq" style="margin-top:8px;">
             <summary>💻 직접 터미널에서 실행하고 싶다면? (Cloud Run 종합 검증 bash 명령어)</summary>
@@ -2895,7 +2895,7 @@ echo &quot;https://console.cloud.google.com/traces/explorer?project={{PROJECT_ID
               <span class="code-label">Antigravity CLI &gt; prompt · Agent Runtime Terraform 프로비저닝 &amp; 배포</span>
               <button class="copy-btn" onclick="copyCodeBlock(this)">프롬프트 복사</button>
             </div>
-            <pre class="code-pre" data-tpl="{{PROMPT_PROJECT}}, 리전 {{REGION}} 기준으로 이 프로젝트의 Terraform 인프라를 프로비저닝하고 적용된 설정 그대로 Agent Runtime에 배포해줘. 실행할 명령어를 먼저 요약하고 내 승인 후 진행해줘."></pre>
+            <pre class="code-pre" data-tpl="{{PROMPT_PROJECT}}, 리전 {{REGION}}에 이 에이전트를 Agent Runtime으로 배포해줘. 실행할 내용을 먼저 요약하고 내 승인 후 진행해줘."></pre>
           </div>
           <details class="faq" style="margin-top:8px;">
             <summary>💻 직접 터미널에서 실행하고 싶다면? (Terraform + <code>agents-cli deploy</code> 명령어)</summary>
@@ -2930,7 +2930,7 @@ agents-cli deploy --status"></pre>
               <span class="code-label">Antigravity CLI &gt; prompt · Agent Runtime 배포 동작 종합 검증</span>
               <button class="copy-btn" onclick="copyCodeBlock(this)">프롬프트 복사</button>
             </div>
-            <pre class="code-pre" data-tpl="방금 Agent Runtime({{PROMPT_PROJECT_SHORT}} / {{REGION}})에 배포한 에이전트가 체크리스트 적용 항목대로 실제 잘 동작하는지 종합 검증하고 결과를 표로 정리해줘."></pre>
+            <pre class="code-pre" data-tpl="방금 Agent Runtime({{PROMPT_PROJECT_SHORT}} / {{REGION}})에 배포한 에이전트가 잘 동작하고 설정도 제대로 적용됐는지 확인해서 표로 정리해줘."></pre>
           </div>
           <details class="faq" style="margin-top:8px;">
             <summary>💻 직접 터미널에서 실행하고 싶다면? (Agent Runtime 종합 검증 bash 명령어)</summary>
@@ -2983,7 +2983,7 @@ echo &quot;https://console.cloud.google.com/traces/explorer?project={{PROJECT_ID
               <span class="code-label">Antigravity CLI &gt; prompt · GKE Standard(&ge;1.37) Terraform 프로비저닝 · 배포 · 확장 매니페스트 적용</span>
               <button class="copy-btn" onclick="copyCodeBlock(this)">프롬프트 복사</button>
             </div>
-            <pre class="code-pre" data-tpl="{{PROMPT_PROJECT}}, 리전 {{REGION}} 기준으로 이 프로젝트의 Terraform 클러스터·인프라를 프로비저닝하고 GKE에 배포해줘. 실행할 명령어와 적용할 확장 매니페스트(deployment/k8s/)를 먼저 요약하고 내 승인 후 진행해줘."></pre>
+            <pre class="code-pre" data-tpl="{{PROMPT_PROJECT}}, 리전 {{REGION}}에 이 에이전트를 GKE로 배포해줘. 실행할 내용을 먼저 요약하고 내 승인 후 진행해줘."></pre>
           </div>
           <details class="faq" style="margin-top:8px;">
             <summary>💻 직접 터미널에서 실행하고 싶다면? (Terraform + <code>agents-cli deploy</code> + Agent Substrate / <code>kubectl apply</code>)</summary>
@@ -3031,7 +3031,7 @@ kubectl get nodes -o wide
               <span class="code-label">Antigravity CLI &gt; prompt · GKE 배포 동작 종합 검증</span>
               <button class="copy-btn" onclick="copyCodeBlock(this)">프롬프트 복사</button>
             </div>
-            <pre class="code-pre" data-tpl="방금 GKE({{PROMPT_PROJECT_SHORT}} / {{REGION}})에 배포한 에이전트가 체크리스트 적용 항목대로 실제 잘 동작하는지 종합 검증하고 결과를 표로 정리해줘."></pre>
+            <pre class="code-pre" data-tpl="방금 GKE({{PROMPT_PROJECT_SHORT}} / {{REGION}})에 배포한 에이전트가 잘 동작하고 설정도 제대로 적용됐는지 확인해서 표로 정리해줘."></pre>
           </div>
           <details class="faq" style="margin-top:8px;">
             <summary>💻 직접 터미널에서 실행하고 싶다면? (GKE 종합 검증 bash 명령어)</summary>

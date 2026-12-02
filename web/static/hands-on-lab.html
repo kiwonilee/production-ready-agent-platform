@@ -2110,31 +2110,7 @@ ls -la ~/.gemini/skills/agent-production-readiness/SKILL.md</pre>
           </div>
         </details>
 
-        <h3>2-2. Google Cloud 플랫폼 스킬(<code>google/skills</code>) 설치 및 의존성 사전 점검 (<code>doctor</code>)</h3>
-        <p>
-          <code>doctor</code>는 <code>brew doctor</code>처럼 스킬 실행 전 필수 도구(<code>agents-cli &ge; 1.5.0</code> · <code>google-agents-cli-*</code> 스킬)와 권장 플랫폼 스킬 설치 상태를 한 번에 진단하는 명령입니다.
-          아래 명령을 실행하면 일반 인프라 Best Practice(헬스 프로브 · 알림 정책 · Non-Root · 네트워크 보안 등)를 점검하는 공식
-          <a href="https://github.com/google/skills/tree/main/skills/cloud" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">Google Cloud 플랫폼 스킬 (<code>google/skills</code>) ↗</a>을
-          <strong data-auto-tpl="1">{{TARGET_LABEL}}</strong> 환경에 맞춰 <code>~/.gemini/skills/</code>에 자동 설치하고, 전체 의존성이 ✅ 상태인지 표로 확인합니다.
-        </p>
-        <div class="code-wrap">
-          <div class="code-head">
-            <span class="code-label">bash · {{TARGET_LABEL}}용 Google Cloud Agent Skills 일괄 설치 및 doctor 의존성 검증</span>
-            <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
-          </div>
-          <pre class="code-pre" data-tpl="python3 ~/.gemini/skills/agent-production-readiness/scripts/prod_ready.py doctor . \
-  --target {{TARGET_KEY}} \
-  --install-platform-skills \
-  --skills-dir ~/.gemini/skills"></pre>
-        </div>
-        <p style="margin:6px 0 0;font-size:13px;color:var(--ink-muted);">
-          <span class="track-only" data-track="agent_runtime">설치되는 Agent Runtime 플랫폼 스킬: <code>agent-platform-deploy</code> · <code>agent-platform-agent-registry</code> · <code>agent-platform-access-audit</code> · <code>agent-platform-alert-configuration</code></span>
-          <span class="track-only" data-track="cloud_run">설치되는 Cloud Run 플랫폼 스킬: <code>cloud-run-basics</code> · <code>cloud-run-alert-configuration</code> · <code>google-cicd-terraform</code> · <code>google-cloud-waf-security</code></span>
-          <span class="track-only" data-track="gke">설치되는 GKE 플랫폼 스킬: <code>gke-reliability</code> · <code>gke-productionize</code> · <code>gke-networking</code> · <code>gke-workload-security</code> · <code>gke-workload-identity</code> · <code>gke-alert-configuration</code></span>
-          <br/><em>(Node/npx 환경에서 개별 설치하려면 <code>npx -y skills add google/skills --skill &lt;스킬명&gt; -g -y</code>도 사용할 수 있습니다.)</em>
-        </p>
-
-        <h3>2-3. Antigravity CLI 실행 · 로그인 및 <code>/skills</code> 확인</h3>
+        <h3>2-2. Antigravity CLI 실행 · 로그인 및 <code>/skills</code> 확인</h3>
         <p><strong>① 실습 작업 디렉터리(<code>~/agent-lab</code>)에서 Antigravity CLI(<code>agy</code>)를 실행합니다:</strong></p>
         <div class="code-wrap">
           <div class="code-head">
@@ -2158,18 +2134,55 @@ agy"></pre>
           </ol>
         </div>
 
-        <p><strong>② Antigravity CLI 대화창에서 <code>/skills</code>를 입력해 3종 스킬(<code>agent-production-readiness</code> · <code>google-agents-cli-*</code> · Google Cloud 플랫폼 스킬)이 모두 로드되었는지 확인한 뒤, <code>/exit</code>(또는 <code>Ctrl+C</code>)로 터미널로 돌아옵니다:</strong></p>
+        <p><strong>② Antigravity CLI 대화창에서 <code>/skills</code>를 입력해 플러그인 스킬(<code>agent-production-readiness</code> · <code>prod-ready-*</code>)과 <code>google-agents-cli-*</code>가 로드되었는지 확인합니다:</strong></p>
         <div class="code-wrap">
           <div class="code-head">
-            <span class="code-label">Antigravity CLI &gt; command · 설치된 스킬 목록 확인</span>
+            <span class="code-label">Antigravity CLI &gt; command · 설치된 플러그인 스킬 및 슬래시 커맨드 확인</span>
             <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
           </div>
           <pre class="code-pre" data-tpl="/skills"></pre>
-          <div class="code-output">Shared skills · From ~/.gemini/skills
-  agent-production-readiness: Checks and fixes production readiness of local Google Cloud AI agent projects...
-  google-agents-cli-workflow / scaffold / deploy / eval ...  (from agents-cli setup)
-  agent-platform-deploy / cloud-run-basics / gke-reliability ... (from google/skills)</div>
+          <div class="code-output">Plugin skills · production-ready-agent-platform
+  agent-production-readiness · prod-ready-doctor · prod-ready-scan · prod-ready-fix · prod-ready-report
+Shared skills · From ~/.gemini/skills
+  google-agents-cli-workflow / scaffold / deploy / eval ...  (from agents-cli setup)</div>
         </div>
+
+        <h3>2-3. Google Cloud 플랫폼 스킬(<code>google/skills</code>) 설치 및 의존성 사전 점검 (<code>/prod-ready-doctor</code>)</h3>
+        <p>
+          <code>/prod-ready-doctor</code>는 <code>brew doctor</code>처럼 필수 도구(<code>agents-cli &ge; 1.5.0</code> · <code>google-agents-cli-*</code> 스킬)와
+          일반 인프라 Best Practice(헬스 프로브 · 알림 정책 · Non-Root · 네트워크 보안 등)를 점검하는 공식
+          <a href="https://github.com/google/skills/tree/main/skills/cloud" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">Google Cloud 플랫폼 스킬 (<code>google/skills</code>) ↗</a>
+          설치 상태를 한 번에 진단하고, 사용자 동의 후 <strong data-auto-tpl="1">{{TARGET_LABEL}}</strong>용 플랫폼 스킬을 자동 설치합니다.
+          <em>(Step 4~6 에이전트 체크리스트 점검 자체는 <code>google/skills</code> 없이도 동작하지만, <strong>Step 7 인프라 Best Practice 점검</strong>을 진행하려면 설치해 두는 것이 권장됩니다.)</em>
+        </p>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span class="code-label">Antigravity CLI &gt; command (권장) · 플러그인 슬래시 커맨드로 의존성 점검 및 플랫폼 스킬 설치</span>
+            <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
+          </div>
+          <pre class="code-pre" data-tpl="/prod-ready-doctor {{TARGET_KEY}}"></pre>
+        </div>
+        <p style="margin:6px 0 8px;font-size:13px;color:var(--ink-muted);">
+          점검 완료 후 <code>/exit</code>(또는 <code>Ctrl+C</code>)로 터미널로 돌아옵니다.<br/>
+          <span class="track-only" data-track="agent_runtime">설치되는 Agent Runtime 플랫폼 스킬: <code>agent-platform-deploy</code> · <code>agent-platform-agent-registry</code> · <code>agent-platform-access-audit</code> · <code>agent-platform-alert-configuration</code></span>
+          <span class="track-only" data-track="cloud_run">설치되는 Cloud Run 플랫폼 스킬: <code>cloud-run-basics</code> · <code>cloud-run-alert-configuration</code> · <code>google-cicd-terraform</code> · <code>google-cloud-waf-security</code></span>
+          <span class="track-only" data-track="gke">설치되는 GKE 플랫폼 스킬: <code>gke-reliability</code> · <code>gke-productionize</code> · <code>gke-networking</code> · <code>gke-workload-security</code> · <code>gke-workload-identity</code> · <code>gke-alert-configuration</code></span>
+        </p>
+        <details style="margin:6px 0 14px;padding:10px 14px;border-radius:10px;background:var(--surface-muted);border:1px solid rgba(66,133,244,0.14);font-size:13px;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--ink);">대안: 터미널(bash)에서 직접 doctor 실행하기 (플러그인 경로 자동 탐색)</summary>
+          <div class="code-wrap" style="margin-top:8px;">
+            <div class="code-head">
+              <span class="code-label">bash · 설치된 플러그인 또는 스킬 경로 자동 탐색 후 doctor 실행</span>
+              <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
+            </div>
+            <pre class="code-pre" data-tpl="PROD_READY_PY=$(find ~/.gemini -path '*/agent-production-readiness/scripts/prod_ready.py' 2>/dev/null | head -n 1)
+python3 &quot;$PROD_READY_PY&quot; doctor . \
+  --target {{TARGET_KEY}} \
+  --install-platform-skills \
+  --skills-dir ~/.gemini/skills"></pre>
+          </div>
+          <p style="margin:6px 0 0;font-size:12.5px;color:var(--ink-muted);"><em>(참고: <code>agy plugin install</code>은 <code>~/.gemini/config/plugins/</code> 하위에 설치되므로 위 <code>find</code> 명령이 플러그인과 수동 스킬 경로를 모두 자동 탐색합니다. Node/npx 환경에서는 <code>npx -y skills add google/skills --skill &lt;스킬명&gt; -g -y</code>로도 설치 가능합니다.)</em></p>
+        </details>
 
         <div class="callout callout-green">
           <div class="callout-title">✅ 준비 완료 · 이제 선택한 환경의 ADK 기반 Agent 스캐폴딩을 진행합니다</div>

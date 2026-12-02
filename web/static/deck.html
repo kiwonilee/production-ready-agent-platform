@@ -779,13 +779,17 @@
     padding: 4px 9px; border-radius: 6px; background: rgba(138,180,248,.18); color: #8AB4F8;
   }
 
-  .f1-cascade { display: flex; flex-direction: column; gap: 15px; position: relative; }
+  .f1-cascade { display: flex; flex-direction: column; gap: 14px; position: relative; }
   .f1-card {
     position: relative; overflow: hidden;
-    display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center;
-    padding: 20px 26px; border-radius: 22px; background: rgba(255,255,255,.94);
-    box-shadow: 0 18px 40px -20px rgba(13,43,94,.16), 0 2px 6px rgba(13,43,94,.04), 0 0 0 1px rgba(218,220,224,.55);
+    display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center;
+    padding: 18px 24px; border-radius: 18px; background: #FFFFFF;
+    border: 1px solid #E2E8F0; border-left: 4px solid var(--blue);
+    box-shadow: 0 10px 26px -18px rgba(13,43,94,.18);
   }
+  .f1-card.c-grn { border-left-color: var(--green); }
+  .f1-card.c-amb { border-left-color: var(--yellow); }
+  .f1-card.c-red { border-left-color: var(--red); }
   .f1-card:nth-child(2) { margin-left: 26px; }
   .f1-card:nth-child(3) { margin-left: 52px; }
   .f1-card:nth-child(4) { margin-left: 26px; }
@@ -839,9 +843,9 @@
   .f2-dark .f2-sub { color: #94A3B8; }
   .f2-light .f2-sub { color: var(--grey-600); }
 
-  .f2-rows { display: flex; flex-direction: column; gap: 13px; margin: 22px 0; flex: 1; justify-content: center; }
+  .f2-rows { display: flex; flex-direction: column; gap: 11px; margin: 18px 0; flex: 1; justify-content: center; }
   .f2-row {
-    min-height: 92px; border-radius: 18px; padding: 15px 20px;
+    border-radius: 16px; padding: 13px 18px;
     display: flex; flex-direction: column; justify-content: center; gap: 4px; position: relative;
   }
   .f2-dark .f2-row {
@@ -929,13 +933,14 @@
   .f3-ide-foot b { display: block; font-size: 14px; color: #81C995; margin-bottom: 3px; }
   .f3-ide-foot span { font-size: 13px; color: #CBD5E1; line-height: 1.4; display: block; }
 
-  .f3-tracks { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; }
+  .f3-tracks { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; }
   .f3-track {
-    border-radius: 24px; padding: 24px 28px 22px; background: rgba(255,255,255,.94);
-    box-shadow: 0 20px 44px -22px rgba(13,43,94,.18), 0 0 0 1px rgba(210,227,252,.9);
-    display: flex; flex-direction: column; gap: 18px;
+    border-radius: 20px; padding: 20px 24px 18px; background: #FFFFFF;
+    border: 1px solid #DCE5F2; border-top: 4px solid var(--blue);
+    box-shadow: 0 12px 28px -18px rgba(13,43,94,.18);
+    display: flex; flex-direction: column; gap: 14px;
   }
-  .f3-track.t-grn { box-shadow: 0 20px 44px -22px rgba(24,128,56,.16), 0 0 0 1px rgba(206,234,214,.95); }
+  .f3-track.t-grn { border-color: #CEEAD6; border-top-color: var(--green); box-shadow: 0 12px 28px -18px rgba(24,128,56,.16); }
   .f3-track-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .f3-track-title { display: flex; align-items: center; gap: 10px; }
   .f3-stage-pill {
@@ -985,68 +990,83 @@
   .f3-plinth b { display: block; font-size: 18px; color: var(--navy); }
   .f3-plinth span { font-size: 13px; color: var(--grey-600); }
 
-  /* ---------- Slide 04 : 2x2 Magazine Grid + Tall Obsidian Monolith ---------- */
+  /* ---------- Slide 04 / 06 : Tight Structured 2x2 Grid + Obsidian Monolith (Zero Hollow Void) ---------- */
   #page4 {
     background: radial-gradient(circle at 8% 14%, rgba(66,133,244,.07) 0%, rgba(255,255,255,0) 40%), #FAFBFD;
   }
   .f4-split {
-    display: grid; grid-template-columns: 1.38fr 0.94fr; gap: 22px; flex: 1; margin: 16px 0 8px; align-items: stretch;
+    display: grid; grid-template-columns: 1.38fr 0.94fr; gap: 20px; margin: auto 0; align-items: stretch;
   }
-  .f4-grid2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .f4-grid2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: center; }
   .f4-tile {
-    position: relative; overflow: hidden; border-radius: 24px; padding: 26px 26px 22px;
-    background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;
-    box-shadow: 0 18px 40px -22px rgba(13,43,94,.16), 0 0 0 1px rgba(218,220,224,.6);
+    position: relative; overflow: hidden; border-radius: 18px; padding: 20px 22px 18px;
+    background: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-start; gap: 11px;
+    border: 1px solid #E2E8F0; border-top: 4px solid var(--blue);
+    box-shadow: 0 10px 26px -18px rgba(13,43,94,.16);
   }
-  .f4-dash { width: 34px; height: 4px; border-radius: 4px; background: var(--blue); margin-bottom: 14px; }
-  .f4-tile.t-amb .f4-dash { background: var(--yellow); }
-  .f4-tile.t-grn .f4-dash { background: var(--green); }
-  .f4-tile.t-teal .f4-dash { background: #00897B; }
+  .f4-tile.t-amb { border-top-color: var(--yellow); }
+  .f4-tile.t-grn { border-top-color: var(--green); }
+  .f4-tile.t-teal { border-top-color: #00897B; }
+  .f4-dash { display: none; }
   .f4-wm {
-    position: absolute; right: 18px; top: 10px; font-family: var(--mono); font-size: 62px; font-weight: 700;
-    color: rgba(13,43,94,.05); line-height: 1; pointer-events: none;
+    position: absolute; right: 16px; top: 8px; font-family: var(--mono); font-size: 46px; font-weight: 700;
+    color: rgba(13,43,94,.045); line-height: 1; pointer-events: none;
   }
-  .f4-thead { display: flex; align-items: center; gap: 10px; }
-  .f4-thead b { font-size: 22px; color: var(--navy); letter-spacing: -.3px; }
+  .f4-thead { display: flex; align-items: center; gap: 9px; }
+  .f4-thead b { font-size: 20px; color: var(--navy); letter-spacing: -.3px; }
   .f4-badge {
-    font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     background: var(--blue-50); color: var(--blue-d);
   }
   .f4-tile.t-amb .f4-badge { background: var(--yellow-50); color: var(--yellow-d); }
   .f4-tile.t-grn .f4-badge { background: var(--green-50); color: var(--green-d); }
   .f4-tile.t-teal .f4-badge { background: #E0F2F1; color: #00695C; }
-  .f4-desc { font-size: 15.5px; color: var(--grey-700); line-height: 1.48; margin: 10px 0 14px; }
-  .f4-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+  .f4-desc { font-size: 14.5px; color: var(--grey-700); line-height: 1.45; margin: 0; }
+  .f4-items {
+    display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #F1F5F9;
+  }
+  .f4-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 10px; border-radius: 9px; background: #F8FAFD; font-size: 13px; color: var(--navy); font-weight: 600;
+  }
+  .f4-item code {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--blue-d);
+    background: #E8F0FE; padding: 2px 7px; border-radius: 5px; white-space: nowrap;
+  }
+  .f4-tile.t-amb .f4-item code { color: #9A5400; background: #FEF7E0; }
+  .f4-tile.t-grn .f4-item code { color: var(--green-d); background: #E6F4EA; }
+  .f4-tile.t-teal .f4-item code { color: #00695C; background: #E0F2F1; }
+  .f4-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid #F1F5F9; }
   .f4-chips span {
-    background: #F4F7FC; color: var(--navy); padding: 6px 11px; border-radius: 10px;
-    font-size: 13.5px; font-weight: 600;
+    background: #F4F7FC; color: var(--navy); padding: 5px 10px; border-radius: 8px;
+    font-size: 12.8px; font-weight: 600;
   }
 
   .f4-monolith {
-    position: relative; overflow: hidden; border-radius: 26px; padding: 28px 30px 24px;
+    position: relative; overflow: hidden; border-radius: 20px; padding: 24px 26px 22px;
     background: linear-gradient(160deg, #131F36 0%, #0B1222 100%); color: #F8FAFC;
-    box-shadow: 0 28px 56px -18px rgba(11,18,34,.45), 0 0 0 1px rgba(255,255,255,.08) inset;
-    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 22px 44px -18px rgba(11,18,34,.42), 0 0 0 1px rgba(255,255,255,.08) inset;
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 14px;
   }
-  .f4-monolith .f4-wm { color: rgba(255,255,255,.05); font-size: 96px; top: 8px; right: 22px; }
-  .f4-m-kicker { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: #F28B82; }
-  .f4-m-title { font-size: 27px; font-weight: 700; color: #FFFFFF; margin: 8px 0 6px; letter-spacing: -.4px; }
-  .f4-m-sub { font-size: 14.5px; color: #94A3B8; line-height: 1.45; margin: 0 0 16px; }
-  .f4-sec-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; flex: 1; justify-content: center; }
+  .f4-monolith .f4-wm { color: rgba(255,255,255,.05); font-size: 82px; top: 8px; right: 20px; }
+  .f4-m-kicker { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 1.1px; color: #F28B82; }
+  .f4-m-title { font-size: 24px; font-weight: 700; color: #FFFFFF; margin: 6px 0 4px; letter-spacing: -.4px; }
+  .f4-m-sub { font-size: 14px; color: #94A3B8; line-height: 1.45; margin: 0; }
+  .f4-sec-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .f4-sec-list li {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.055);
+    padding: 9px 13px; border-radius: 11px; background: rgba(255,255,255,.06);
   }
-  .f4-sec-list b { font-size: 15.5px; color: #FFFFFF; font-weight: 600; }
+  .f4-sec-list b { font-size: 14.8px; color: #FFFFFF; font-weight: 600; }
   .f4-sec-list span {
-    font-family: var(--mono); font-size: 12px; font-weight: 600; color: #8AB4F8;
-    background: rgba(138,180,248,.12); padding: 3px 9px; border-radius: 7px; white-space: nowrap;
+    font-family: var(--mono); font-size: 11.8px; font-weight: 600; color: #8AB4F8;
+    background: rgba(138,180,248,.14); padding: 3px 9px; border-radius: 7px; white-space: nowrap;
   }
-  .f4-sec-list span.pv { color: #FDD663; background: rgba(253,214,99,.12); }
+  .f4-sec-list span.pv { color: #FDD663; background: rgba(253,214,99,.14); }
   .f4-rule {
-    margin-top: 16px; padding: 13px 15px; border-radius: 14px;
-    background: rgba(138,180,248,.10); border: 1px solid rgba(138,180,248,.2);
-    font-size: 13.5px; color: #CBD5E1; line-height: 1.48;
+    margin-top: auto; padding: 12px 14px; border-radius: 12px;
+    background: rgba(138,180,248,.10); border: 1px solid rgba(138,180,248,.22);
+    font-size: 13px; color: #CBD5E1; line-height: 1.45;
   }
   .f4-rule b { color: #8AB4F8; }
 
@@ -1075,43 +1095,46 @@
   .f5-sp-pill.sp-gk { color: var(--yellow-d); }
   .f5-sp-pill i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: block; }
 
-  .f5-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; flex: 1; margin-bottom: 6px; }
+  .f5-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: auto 0; align-items: stretch; }
   .f5-col {
-    border-radius: 26px; background: #FFFFFF; overflow: hidden;
+    border-radius: 20px; background: #FFFFFF; overflow: hidden;
     display: flex; flex-direction: column;
-    box-shadow: 0 22px 48px -22px rgba(13,43,94,.18), 0 0 0 1px rgba(218,220,224,.6);
+    border: 1px solid #E2E8F0; border-top: 4px solid var(--blue);
+    box-shadow: 0 12px 28px -18px rgba(13,43,94,.16);
   }
+  .f5-col.c-cr { border-top-color: var(--green); }
+  .f5-col.c-gk { border-top-color: var(--yellow); }
   .f5-top {
-    padding: 22px 24px 18px; display: flex; align-items: center; gap: 15px;
+    padding: 18px 22px 15px; display: flex; align-items: center; gap: 14px;
     background: linear-gradient(135deg, #EEF4FE 0%, #F7FAFF 100%);
   }
   .f5-col.c-cr .f5-top { background: linear-gradient(135deg, #E8F7EE 0%, #F4FBF6 100%); }
   .f5-col.c-gk .f5-top { background: linear-gradient(135deg, #FEF6E0 0%, #FFFDF5 100%); }
   .f5-icon-wrap {
-    width: 56px; height: 56px; border-radius: 16px; background: #FFFFFF;
+    width: 52px; height: 52px; border-radius: 14px; background: #FFFFFF;
     display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
-    box-shadow: 0 10px 22px -10px rgba(13,43,94,.22);
+    box-shadow: 0 8px 18px -10px rgba(13,43,94,.20);
   }
-  .f5-icon-wrap img { width: 38px; height: 38px; object-fit: contain; }
-  .f5-top b { display: block; font-size: 24px; color: var(--navy); letter-spacing: -.4px; line-height: 1.15; }
-  .f5-top span { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--blue-d); letter-spacing: .5px; }
+  .f5-icon-wrap img { width: 34px; height: 34px; object-fit: contain; }
+  .f5-top b { display: block; font-size: 22px; color: var(--navy); letter-spacing: -.4px; line-height: 1.15; }
+  .f5-top span { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--blue-d); letter-spacing: .5px; }
   .f5-col.c-cr .f5-top span { color: var(--green-d); }
   .f5-col.c-gk .f5-top span { color: var(--yellow-d); }
 
-  .f5-body { padding: 18px 24px 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .f5-lbl { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .8px; color: var(--green); text-transform: uppercase; }
-  .f5-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .f5-list li { font-size: 15.5px; color: var(--grey-800); line-height: 1.4; padding-left: 22px; position: relative; }
+  .f5-body { padding: 18px 22px 14px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: flex-start; }
+  .f5-lbl { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .8px; color: var(--green); text-transform: uppercase; margin-bottom: 6px; }
+  .f5-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .f5-list li { font-size: 15px; color: var(--grey-800); line-height: 1.42; padding-left: 22px; position: relative; }
   .f5-list.pro li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 800; }
   .f5-cons-tray {
-    margin-top: auto; padding: 14px 16px; border-radius: 16px; background: #F8FAFC;
-    display: flex; flex-direction: column; gap: 7px;
+    padding: 13px 15px; border-radius: 13px; background: #F8FAFC; border: 1px solid #EEF2F7;
+    display: flex; flex-direction: column; gap: 6px;
   }
-  .f5-cons-tray .f5-lbl { color: #B45309; }
-  .f5-list.con li { font-size: 14.5px; color: var(--grey-700); padding-left: 19px; }
+  .f5-cons-tray .f5-lbl { color: #B45309; margin-bottom: 2px; }
+  .f5-list.con li { font-size: 14px; color: var(--grey-700); padding-left: 19px; }
   .f5-list.con li::before { content: "△"; position: absolute; left: 0; top: 1px; color: #D97706; font-size: 12px; font-weight: 700; }
   .f5-chips {
-    padding: 12px 24px 18px; display: flex; flex-wrap: wrap; gap: 7px; border-top: 1px solid #F1F5F9;
+    padding: 12px 22px 16px; display: flex; flex-wrap: wrap; gap: 7px; border-top: 1px solid #F1F5F9;
   }
   .f5-chips span {
     font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
@@ -1124,27 +1147,30 @@
   #page6 {
     background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FD 100%);
   }
-  .f6-body { display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: center; margin: 12px 0 8px; }
+  .f6-body { display: flex; flex-direction: column; gap: 16px; margin: auto 0; }
   .f6-dec3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .f6-dcard {
-    position: relative; overflow: hidden; border-radius: 22px; padding: 22px 24px 20px; background: #FFFFFF;
-    box-shadow: 0 18px 40px -22px rgba(13,43,94,.16), 0 0 0 1px rgba(218,220,224,.65);
-    display: flex; flex-direction: column; gap: 12px;
+    position: relative; overflow: hidden; border-radius: 18px; padding: 20px 22px 18px; background: #FFFFFF;
+    border: 1px solid #E2E8F0; border-top: 4px solid var(--blue);
+    box-shadow: 0 10px 26px -18px rgba(13,43,94,.16);
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 12px;
   }
+  .f6-dcard.d-cr { border-top-color: var(--green); }
+  .f6-dcard.d-gk { border-top-color: var(--yellow); }
   .f6-num {
-    position: absolute; right: 18px; top: 8px; font-family: var(--mono); font-size: 52px; font-weight: 700;
-    color: rgba(26,115,232,.07); line-height: 1; pointer-events: none;
+    position: absolute; right: 16px; top: 8px; font-family: var(--mono); font-size: 46px; font-weight: 700;
+    color: rgba(26,115,232,.06); line-height: 1; pointer-events: none;
   }
-  .f6-dcard.d-cr .f6-num { color: rgba(24,128,56,.08); }
-  .f6-dcard.d-gk .f6-num { color: rgba(176,96,0,.08); }
-  .f6-when { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: .6px; }
+  .f6-dcard.d-cr .f6-num { color: rgba(24,128,56,.07); }
+  .f6-dcard.d-gk .f6-num { color: rgba(176,96,0,.07); }
+  .f6-when { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--blue); letter-spacing: .6px; }
   .f6-dcard.d-cr .f6-when { color: var(--green); }
   .f6-dcard.d-gk .f6-when { color: var(--yellow-d); }
-  .f6-q { font-size: 18px; font-weight: 600; color: var(--navy); line-height: 1.4; min-height: 76px; }
+  .f6-q { font-size: 16.5px; font-weight: 600; color: var(--navy); line-height: 1.44; }
   .f6-pick {
-    margin-top: auto; display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 16px; border-radius: 14px; background: var(--blue-50); color: var(--blue-d);
-    font-size: 17.5px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-radius: 12px; background: var(--blue-50); color: var(--blue-d);
+    font-size: 16.5px; font-weight: 700;
   }
   .f6-dcard.d-cr .f6-pick { background: var(--green-50); color: var(--green-d); }
   .f6-dcard.d-gk .f6-pick { background: var(--yellow-50); color: var(--yellow-d); }
@@ -1200,84 +1226,138 @@
   .f6-dlink .dt { font-size: 17.5px; font-weight: 700; color: #FFFFFF; }
   .f6-dlink .dd { font-size: 13px; color: #94A3B8; line-height: 1.35; }
 
-  /* ---------- Slide BG : Background (Left Keynote Visual + Right 2x2 Editorial Tiles) ---------- */
+  /* ---------- Slide BG : Visual Story Flow Banner + 4 Causal Cards (Zero Void) ---------- */
   #pagebg {
     background: radial-gradient(circle at 8% 14%, rgba(66,133,244,.07) 0%, rgba(255,255,255,0) 40%), #FAFBFD;
   }
-  .bg-split {
-    display: grid; grid-template-columns: 0.90fr 1.32fr; gap: 22px; flex: 1; margin: 14px 0 8px;
-    align-items: stretch; min-height: 0;
+  .bg-main {
+    display: flex; flex-direction: column; gap: 18px; margin: auto 0;
   }
-  .bg-visual-card {
-    border-radius: 26px; padding: 18px 18px 16px; background: #FFFFFF;
-    box-shadow: 0 20px 44px -22px rgba(13,43,94,.18), 0 0 0 1px rgba(218,220,224,.65);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-    overflow: hidden;
+  /* Top Story Flow Diagram (100% crisp vector + real labels) */
+  .bg-flow {
+    display: grid; grid-template-columns: 1.25fr 34px 1.05fr 34px 1.15fr; gap: 8px; align-items: stretch;
+    padding: 18px 20px; border-radius: 20px; background: #FFFFFF;
+    border: 1px solid #DCE5F2; box-shadow: 0 12px 28px -18px rgba(13,43,94,.16);
   }
-  .bg-visual-img {
-    width: 100%; flex: 1; min-height: 0; object-fit: contain; border-radius: 16px;
-    background: #F8FAFE;
+  .bg-fnode {
+    border-radius: 14px; padding: 14px 16px; background: #F8FAFE; border: 1px solid #E2E8F0;
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .bg-visual-cap {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 14px; border-radius: 12px; background: #F4F7FC;
-    font-size: 13.5px; font-weight: 700; color: var(--navy);
+  .bg-fnode.fn-dark {
+    background: linear-gradient(155deg, #131F36 0%, #0B1222 100%); border-color: rgba(138,180,248,.28); color: #F8FAFC;
   }
-  .bg-visual-cap span:last-child {
-    font-family: var(--mono); font-size: 11.5px; color: var(--red-d);
-    background: var(--red-50); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  .bg-fnode-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .6px; color: var(--blue-d);
   }
-  .bg-grid2x2 {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 16px; min-height: 0;
+  .bg-fnode.fn-dark .bg-fnode-head { color: #8AB4F8; }
+  .bg-fnode-head .tag-r {
+    background: var(--red-50); color: var(--red-d); padding: 2px 8px; border-radius: 999px; font-size: 10.5px;
   }
-  .bg-tile {
-    padding: 20px 22px 18px; border-radius: 22px; gap: 8px;
+  .bg-fnode.fn-dark .bg-fnode-head .tag-g {
+    background: rgba(52,168,83,.22); color: #81C995; padding: 2px 8px; border-radius: 999px; font-size: 10.5px;
   }
-  .bg-tile .f4-dash { margin-bottom: 8px; width: 28px; }
-  .bg-tile .f4-wm { font-size: 48px; right: 14px; top: 8px; }
-  .bg-tile .f4-thead b { font-size: 18.5px; }
-  .bg-tile.t-red .f4-dash { background: var(--red); }
-  .bg-tile.t-red .f4-badge { background: var(--red-50); color: var(--red-d); }
-  .bg-tile .f4-desc { margin: 6px 0 0; font-size: 14px; line-height: 1.44; }
-  .bg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .bg-chips span {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: #F4F7FC; color: var(--navy); padding: 5px 9px; border-radius: 8px;
-    font-size: 12.2px; font-weight: 600;
+  .bg-mini6 {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
   }
-  .bg-chips span img { width: 15px; height: 15px; object-fit: contain; }
-  .bg-chips span.c-g { background: #EBF7EE; color: var(--green-d); }
-  .bg-chips span.c-y { background: #FEF7E0; color: #9A5400; }
-  .bg-chips span.c-r { background: #FCE8E6; color: var(--red-d); }
-  .bg-chips span.c-b { background: #E8F0FE; color: var(--blue-d); }
+  .bg-mini6 span {
+    background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 8px; padding: 6px 7px;
+    font-size: 11.8px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.25;
+  }
+  .bg-mini6 span small { display: block; font-size: 10px; font-weight: 500; color: var(--grey-600); margin-top: 2px; }
+  .bg-res-bar {
+    display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 10px;
+    border-radius: 8px; background: #E8F0FE; font-size: 11.5px; font-weight: 700; color: var(--blue-d);
+  }
+  .bg-rt-list { display: flex; flex-direction: column; gap: 7px; flex: 1; justify-content: center; }
+  .bg-rt-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 10px; border-radius: 9px; background: #FFFFFF; border: 1px solid #E2E8F0;
+    font-size: 12.5px; font-weight: 700; color: var(--navy);
+  }
+  .bg-rt-row .l { display: inline-flex; align-items: center; gap: 7px; }
+  .bg-rt-row img { width: 18px; height: 18px; object-fit: contain; }
+  .bg-rt-row small { font-size: 11px; font-weight: 600; color: var(--grey-700); }
+  .bg-layer-stack { display: flex; flex-direction: column; gap: 7px; flex: 1; justify-content: center; }
+  .bg-layer-top {
+    padding: 9px 12px; border-radius: 10px; background: rgba(66,133,244,.22); border: 1px solid rgba(138,180,248,.45);
+    font-size: 13px; font-weight: 700; color: #FFFFFF; line-height: 1.35;
+  }
+  .bg-layer-top small { display: block; font-size: 11.2px; font-weight: 500; color: #CBD5E1; margin-top: 2px; }
+  .bg-layer-base {
+    padding: 7px 12px; border-radius: 9px; background: rgba(255,255,255,.07); border: 1px dashed rgba(255,255,255,.22);
+    font-size: 12px; color: #CBD5E1; display: flex; align-items: center; justify-content: space-between;
+  }
+  .bg-layer-base code { font-family: var(--mono); color: #81C995; font-weight: 700; }
+  .bg-arrow {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: var(--blue); font-size: 20px; font-weight: 700;
+  }
+  .bg-arrow span { font-size: 10px; font-weight: 700; color: var(--grey-600); text-align: center; line-height: 1.2; }
 
-  /* ---------- Slide Plugin : Matches Slide 04 Split + Obsidian Monolith ---------- */
+  /* Bottom 4 Causal Cards (Zero Void) */
+  .bg-cols4 {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch;
+  }
+  .bg-step-card {
+    position: relative; overflow: hidden; border-radius: 18px; padding: 18px 20px 16px;
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 4px solid var(--blue);
+    box-shadow: 0 10px 26px -18px rgba(13,43,94,.16);
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
+  }
+  .bg-step-card.c-g { border-top-color: var(--green); }
+  .bg-step-card.c-y { border-top-color: var(--yellow); }
+  .bg-step-card.c-r { border-top-color: var(--red); }
+  .bg-step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .bg-step-num { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--blue); line-height: 1; }
+  .bg-step-card.c-g .bg-step-num { color: var(--green); }
+  .bg-step-card.c-y .bg-step-num { color: #E37400; }
+  .bg-step-card.c-r .bg-step-num { color: var(--red); }
+  .bg-step-tag {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--blue-50); color: var(--blue-d);
+  }
+  .bg-step-card.c-g .bg-step-tag { background: var(--green-50); color: var(--green-d); }
+  .bg-step-card.c-y .bg-step-tag { background: var(--yellow-50); color: #9A5400; }
+  .bg-step-card.c-r .bg-step-tag { background: var(--red-50); color: var(--red-d); }
+  .bg-step-title { font-size: 17.5px; font-weight: 700; color: var(--navy); letter-spacing: -.3px; line-height: 1.25; }
+  .bg-step-desc { font-size: 13.5px; color: var(--grey-700); line-height: 1.45; margin: 0; }
+  .bg-kv-list {
+    display: flex; flex-direction: column; gap: 6px; padding-top: 9px; border-top: 1px solid #F1F5F9;
+  }
+  .bg-kv {
+    padding: 6px 9px; border-radius: 8px; background: #F8FAFD; font-size: 12.2px; color: var(--grey-800); line-height: 1.35;
+  }
+  .bg-kv b { color: var(--navy); margin-right: 4px; }
+  .bg-step-card.c-r .bg-kv { background: #FDF3F2; }
+  .bg-step-card.c-r .bg-kv b { color: var(--red-d); }
+
+  /* ---------- Slide Plugin : Tight Structured Split (Zero Hollow Void) ---------- */
   #pageplugin {
     background: radial-gradient(circle at 10% 14%, rgba(66,133,244,.07) 0%, rgba(255,255,255,0) 40%), #FAFBFD;
   }
   .pl-light-card {
-    border-radius: 24px; padding: 26px 28px 22px; background: #FFFFFF;
-    box-shadow: 0 18px 40px -22px rgba(13,43,94,.16), 0 0 0 1px rgba(218,220,224,.6);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    border-radius: 20px; padding: 22px 24px 20px; background: #FFFFFF;
+    border: 1px solid #E2E8F0; border-top: 4px solid var(--blue);
+    box-shadow: 0 12px 28px -18px rgba(13,43,94,.16);
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 14px;
   }
-  .pl-rows { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: center; }
+  .pl-rows { display: flex; flex-direction: column; gap: 9px; }
   .pl-row {
     display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 12px 16px; border-radius: 14px; background: #F6F9FE;
+    padding: 11px 15px; border-radius: 12px; background: #F6F9FE; border: 1px solid #EEF2F7;
   }
-  .pl-row.is-on { background: #EBF3FE; box-shadow: 0 0 0 1px rgba(26,115,232,.22) inset; }
-  .pl-row-l { display: flex; align-items: center; gap: 10px; font-size: 16.5px; font-weight: 700; color: var(--navy); }
-  .pl-row-r { font-size: 14.5px; color: var(--grey-700); text-align: right; }
+  .pl-row.is-on { background: #EBF3FE; border-color: rgba(26,115,232,.28); }
+  .pl-row-l { display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 700; color: var(--navy); }
+  .pl-row-r { font-size: 13.8px; color: var(--grey-700); text-align: right; }
   .pl-on-tag {
-    font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     background: var(--blue); color: #FFFFFF;
   }
   .pl-cmd-box {
-    padding: 12px 15px; border-radius: 12px; background: rgba(255,255,255,.07);
+    padding: 11px 14px; border-radius: 11px; background: rgba(255,255,255,.07);
     border: 1px solid rgba(138,180,248,.32); font-family: var(--mono);
-    font-size: 13px; color: #8AB4F8; line-height: 1.45; word-break: break-all; margin: 4px 0 10px;
+    font-size: 12.6px; color: #8AB4F8; line-height: 1.45; word-break: break-all; margin: 4px 0 2px;
   }
 
   @media print {
@@ -1423,75 +1503,92 @@
         <div class="ed-h1">왜 <strong>Production Ready Agent Platform</strong>을 만들었는가</div>
       </div>
 
-      <div class="bg-split">
-        <!-- Left: Clean Keynote Illustration -->
-        <div class="bg-visual-card rvbox">
-          <img class="bg-visual-img" src="/static/icons/bg-poc-to-prod.jpg" alt="6대 AIOps Agent PoC에서 3대 런타임 상용 전환 아키텍처" />
-          <div class="bg-visual-cap">
-            <span>6대 운영 에이전트 PoC → PROD 전환</span>
-            <span>PoC ≠ PROD Ready</span>
+      <div class="bg-main">
+        <!-- Top Visual Architecture Story Flow (Crisp, Immediately Scannable) -->
+        <div class="bg-flow rvbox">
+          <!-- Stage 1: 6 AIOps Agents -->
+          <div class="bg-fnode">
+            <div class="bg-fnode-head"><span>STEP 1 · 6대 AIOPS AGENT PoC</span><span class="tag-r">PoC ≠ PROD</span></div>
+            <div class="bg-mini6">
+              <span>⚡ Incident<small>장애 원인</small></span>
+              <span>🛡️ Change<small>변경 리스크</small></span>
+              <span>🔎 Code<small>PR 리뷰</small></span>
+              <span>☁️ GCP<small>인프라·DB</small></span>
+              <span>☸️ K8S<small>클러스터</small></span>
+              <span>📊 SRE<small>SLO·로그</small></span>
+            </div>
+            <div class="bg-res-bar">직접 접근: Cloud SQL · GKE · BigQuery · 인프라 코드</div>
+          </div>
+
+          <div class="bg-arrow" aria-hidden="true">→<span>런타임<br/>분산</span></div>
+
+          <!-- Stage 2: 3 Runtimes -->
+          <div class="bg-fnode">
+            <div class="bg-fnode-head"><span>STEP 2 · 3대 런타임 현실</span></div>
+            <div class="bg-rt-list">
+              <div class="bg-rt-row"><span class="l"><img src="/static/icons/agent-runtime.png" alt="Agent Runtime" width="18" height="18">Agent Runtime</span><small>표준 · 대화형</small></div>
+              <div class="bg-rt-row"><span class="l"><img src="/static/icons/cloud-run.png" alt="Cloud Run" width="18" height="18">Cloud Run</span><small>Ambient · API</small></div>
+              <div class="bg-rt-row"><span class="l"><img src="/static/icons/gke.png" alt="GKE" width="18" height="18">GKE</span><small>K8s · 코드 격리</small></div>
+            </div>
+          </div>
+
+          <div class="bg-arrow" aria-hidden="true">→<span>보완<br/>레이어</span></div>
+
+          <!-- Stage 3: Solution Layer -->
+          <div class="bg-fnode fn-dark">
+            <div class="bg-fnode-head"><span>STEP 3 · 상용 전환 해법</span><span class="tag-g">PROD READY</span></div>
+            <div class="bg-layer-stack">
+              <div class="bg-layer-top">
+                Production Ready Agent Platform
+                <small>CR·GKE 보안/운영 공백 + 상용 App 기준 표준화</small>
+              </div>
+              <div class="bg-layer-base">
+                <span>Day-1 스캐폴딩 · 배포 기반</span>
+                <code>agents-cli</code>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Right: Concise 2x2 Keynote Tiles -->
-        <div class="bg-grid2x2">
-          <!-- 01 -->
-          <div class="f4-tile bg-tile rvbox">
-            <span class="f4-wm" aria-hidden="true">01</span>
-            <div>
-              <div class="f4-dash"></div>
-              <div class="f4-thead"><b>6대 AIOps Agent PoC</b><span class="f4-badge">출발점</span></div>
-              <p class="f4-desc">Cloud SQL · GKE · BigQuery · 인프라 코드에 직접 접근하는 운영 에이전트 — 상용 전환 시 뚜렷한 Gap 체감.</p>
-            </div>
-            <div class="bg-chips">
-              <span class="c-b">Incident</span>
-              <span class="c-b">Change</span>
-              <span class="c-b">Code Review</span>
-              <span>GCP · K8S · SRE</span>
+        <!-- Bottom 4 Causal Story Cards (01 -> 02 -> 03 -> 04) -->
+        <div class="bg-cols4">
+          <div class="bg-step-card rvbox">
+            <div class="bg-step-top"><span class="bg-step-num">01</span><span class="bg-step-tag">출발점</span></div>
+            <div class="bg-step-title">6대 AIOps PoC → PROD</div>
+            <p class="bg-step-desc">운영 DB·클러스터에 직접 접근하는 에이전트를 상용 전환하며 뚜렷한 Gap 체감</p>
+            <div class="bg-kv-list">
+              <div class="bg-kv"><b>접근 대상</b> Cloud SQL · GKE · BigQuery</div>
+              <div class="bg-kv"><b>현장 교훈</b> PoC 동작 검증 ≠ PROD 준비</div>
             </div>
           </div>
 
-          <!-- 02 -->
-          <div class="f4-tile bg-tile t-grn rvbox">
-            <span class="f4-wm" aria-hidden="true">02</span>
-            <div>
-              <div class="f4-dash"></div>
-              <div class="f4-thead"><b>런타임 분산 현실</b><span class="f4-badge">현실</span></div>
-              <p class="f4-desc">Ambient(Pub/Sub Push) · 커스텀 API · K8s 격리 요건상 3대 런타임 분산 배포가 불가피.</p>
-            </div>
-            <div class="bg-chips">
-              <span class="c-b"><img src="/static/icons/agent-runtime.png" alt="Agent Runtime" width="15" height="15">Agent Runtime</span>
-              <span class="c-g"><img src="/static/icons/cloud-run.png" alt="Cloud Run" width="15" height="15">Cloud Run · Ambient</span>
-              <span class="c-y"><img src="/static/icons/gke.png" alt="GKE" width="15" height="15">GKE · 격리</span>
+          <div class="bg-step-card c-g rvbox">
+            <div class="bg-step-top"><span class="bg-step-num">02</span><span class="bg-step-tag">현실</span></div>
+            <div class="bg-step-title">모든 에이전트가 AR은 아니다</div>
+            <p class="bg-step-desc">트리거·인증·격리 요건에 따라 3대 런타임으로 분산 배포하는 것이 불가피</p>
+            <div class="bg-kv-list">
+              <div class="bg-kv"><b>Cloud Run</b> Monitoring→Pub/Sub Push Ambient</div>
+              <div class="bg-kv"><b>GKE</b> 기존 K8s 표준 · 네트워크/코드 격리</div>
             </div>
           </div>
 
-          <!-- 03 -->
-          <div class="f4-tile bg-tile t-amb rvbox">
-            <span class="f4-wm" aria-hidden="true">03</span>
-            <div>
-              <div class="f4-dash"></div>
-              <div class="f4-thead"><b>에이전트도 하나의 App</b><span class="f4-badge">본질</span></div>
-              <p class="f4-desc">Cloud Run · GKE 선택 순간 일반 상용 App 심사 기준까지 동일 요구 — AI 팀 수동 대응 한계.</p>
-            </div>
-            <div class="bg-chips">
-              <span class="c-b">VPC · Non-Root · Secret</span>
-              <span class="c-g">Terraform · 프로브</span>
-              <span class="c-y">Trace · SLO · 복구</span>
+          <div class="bg-step-card c-y rvbox">
+            <div class="bg-step-top"><span class="bg-step-num">03</span><span class="bg-step-tag">본질</span></div>
+            <div class="bg-step-title">에이전트도 하나의 App</div>
+            <p class="bg-step-desc">CR·GKE 선택 순간 일반 상용 App 심사 기준까지 동일 요구 — AI 팀 수동 대응 한계</p>
+            <div class="bg-kv-list">
+              <div class="bg-kv"><b>전 주기</b> VPC·Non-Root · Terraform · 프로브</div>
+              <div class="bg-kv"><b>Day-2</b> Trace·메트릭 · SLO 알림 · 복구</div>
             </div>
           </div>
 
-          <!-- 04 -->
-          <div class="f4-tile bg-tile t-red rvbox">
-            <span class="f4-wm" aria-hidden="true">04</span>
-            <div>
-              <div class="f4-dash"></div>
-              <div class="f4-thead"><b>agents-cli 이후 공백</b><span class="f4-badge">보완 레이어</span></div>
-              <p class="f4-desc"><code>agents-cli</code> 대체가 아닌, 위에서 Cloud Run · GKE 보안·운영 공백을 메우는 보완 레이어.</p>
-            </div>
-            <div class="bg-chips">
-              <span class="c-r">보안: IAM · Identity · Registry · AGW</span>
-              <span class="c-r">운영: 세션·Memory · NO_CONTENT · Eval · 종료</span>
+          <div class="bg-step-card c-r rvbox">
+            <div class="bg-step-top"><span class="bg-step-num">04</span><span class="bg-step-tag">보완 레이어</span></div>
+            <div class="bg-step-title">agents-cli 이후의 공백</div>
+            <p class="bg-step-desc"><code>agents-cli</code> 대체가 아닌, 위에서 Cloud Run·GKE 상용 공백을 메우는 레이어</p>
+            <div class="bg-kv-list">
+              <div class="bg-kv"><b>보안</b> 최소 IAM · Identity · Registry · AGW</div>
+              <div class="bg-kv"><b>운영</b> 세션·Memory · NO_CONTENT · Eval 게이트</div>
             </div>
           </div>
         </div>
@@ -1857,42 +1954,46 @@
         <div class="f4-grid2x2 rvbox">
           <div class="f4-tile">
             <span class="f4-wm" aria-hidden="true">RS</span>
-            <div>
-              <div class="f4-dash"></div>
-              <div class="f4-thead"><b>Runtime &amp; State</b><span class="f4-badge">RS · 상태/수명</span></div>
-              <p class="f4-desc">멀티턴 영속 세션·장기 기억(Memory Bank)과 GKE 무중단 종료·유휴 일시정지/복원을 보장합니다.</p>
+            <div class="f4-thead"><b>Runtime &amp; State</b><span class="f4-badge">RS · 상태/수명</span></div>
+            <p class="f4-desc">멀티턴 영속 세션·장기 기억과 GKE 무중단 종료·유휴 일시정지/복원 보장</p>
+            <div class="f4-items">
+              <div class="f4-item"><span>관리형 영속 세션 저장 (VertexAiSessionService)</span><code>*-RS1</code></div>
+              <div class="f4-item"><span>장기 기억 4계층 배선 (Memory Bank)</span><code>*-RS2</code></div>
+              <div class="f4-item"><span>GKE 무중단 종료 · 유휴 일시정지/복원</span><code>GKE-RS3/4</code></div>
             </div>
-            <div class="f4-chips"><span>VertexAiSessionService</span><span>Memory Bank</span><span>preStop · Substrate</span></div>
           </div>
 
           <div class="f4-tile t-amb">
             <span class="f4-wm" aria-hidden="true">ID</span>
-            <div>
-              <div class="f4-dash"></div>
-              <div class="f4-thead"><b>Identity &amp; Governance</b><span class="f4-badge">ID · 신원/등록</span></div>
-              <p class="f4-desc">에이전트 전용 SPIFFE 신원·최소 권한, Agent Registry 등록, 사용자 위임 인증(3LO)을 통합 관리합니다.</p>
+            <div class="f4-thead"><b>Identity &amp; Governance</b><span class="f4-badge">ID · 신원/등록</span></div>
+            <p class="f4-desc">에이전트 전용 SPIFFE 신원·최소 권한, Registry 자동 등록, 사용자 위임 인증</p>
+            <div class="f4-items">
+              <div class="f4-item"><span>전용 신원 (Agent Identity) · 인증 호출</span><code>*-ID1/2</code></div>
+              <div class="f4-item"><span>Agent Registry 카탈로그 자동 등록</span><code>*-ID2/3</code></div>
+              <div class="f4-item"><span>사용자 위임 인증 (auth manager · 3LO)</span><code>COMMON-ID1</code></div>
             </div>
-            <div class="f4-chips"><span>Agent Identity</span><span>Agent Registry</span><span>auth manager (COMMON-ID1)</span></div>
           </div>
 
           <div class="f4-tile t-grn">
             <span class="f4-wm" aria-hidden="true">SF</span>
-            <div>
-              <div class="f4-dash"></div>
-              <div class="f4-thead"><b>Safety &amp; Isolation</b><span class="f4-badge">SF · 통제/격리</span></div>
-              <p class="f4-desc">Agent Gateway 외부 호출 통제, AI 코드 격리 샌드박스 및 선택형 Model Armor·HITL을 제공합니다.</p>
+            <div class="f4-thead"><b>Safety &amp; Isolation</b><span class="f4-badge">SF · 통제/격리</span></div>
+            <p class="f4-desc">Agent Gateway 외부 호출 통제, AI 코드 격리 및 선택형 Model Armor·HITL</p>
+            <div class="f4-items">
+              <div class="f4-item"><span>Agent Gateway 외부 호출 통제 (DRY_RUN)</span><code>*-SF1</code></div>
+              <div class="f4-item"><span>AI 생성 코드 격리 (Code Exec · Sandbox)</span><code>*-SF2</code></div>
+              <div class="f4-item"><span>선택형 Model Armor · HITL 승인</span><code>COMMON-SF1/2</code></div>
             </div>
-            <div class="f4-chips"><span>Agent Gateway</span><span>Code Sandbox</span><span>Model Armor · HITL (선택)</span></div>
           </div>
 
           <div class="f4-tile t-teal">
             <span class="f4-wm" aria-hidden="true">DO</span>
-            <div>
-              <div class="f4-dash"></div>
-              <div class="f4-thead"><b>Delivery &amp; Observability</b><span class="f4-badge">DO · 배포/관측</span></div>
-              <p class="f4-desc">CI/CD·Eval Gate 품질 차단, Cloud Trace+<code>NO_CONTENT</code>, 선택형 BigQuery·Online Eval을 다룹니다.</p>
+            <div class="f4-thead"><b>Delivery &amp; Observability</b><span class="f4-badge">DO · 배포/관측</span></div>
+            <p class="f4-desc">CI/CD·Eval Gate 품질 차단, Cloud Trace+<code>NO_CONTENT</code>, 선택형 BQ·Online Eval</p>
+            <div class="f4-items">
+              <div class="f4-item"><span>agents-cli CI/CD · Staging Eval 차단 게이트</span><code>COMMON-DO1/2</code></div>
+              <div class="f4-item"><span>Cloud Trace 연동 · 프롬프트 미기록</span><code>*-DO1</code></div>
+              <div class="f4-item"><span>선택형 BigQuery 분석 · Online Eval 모니터</span><code>DO3 · AR-DO2</code></div>
             </div>
-            <div class="f4-chips"><span>COMMON-DO1/DO2</span><span>OTel NO_CONTENT</span><span>BQ · AR-DO2 (선택)</span></div>
           </div>
         </div>
 

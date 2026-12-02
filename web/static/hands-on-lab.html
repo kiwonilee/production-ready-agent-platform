@@ -2169,16 +2169,20 @@ agy"></pre>
           </ol>
         </div>
 
-        <p><strong>② Antigravity CLI 대화창에서 <code>/skills</code>를 입력해 플러그인 스킬(<code>agent-production-readiness</code> · <code>prod-ready-*</code>)과 <code>google-agents-cli-*</code>가 로드되었는지 확인합니다:</strong></p>
+        <p><strong>② Antigravity CLI 대화창에서 <code>/skills</code>를 입력해 플러그인 스킬(<code>agent-production-readiness:*</code>)과 <code>google-agents-cli-*</code>가 로드되었는지 확인합니다:</strong></p>
         <div class="code-wrap">
           <div class="code-head">
             <span class="code-label">Antigravity CLI &gt; command · 설치된 플러그인 스킬 및 슬래시 커맨드 확인</span>
             <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
           </div>
           <pre class="code-pre" data-tpl="/skills"></pre>
-          <div class="code-output">Plugin skills · production-ready-agent-platform
-  agent-production-readiness · prod-ready-doctor · prod-ready-scan · prod-ready-fix · prod-ready-report
-Shared skills · From ~/.gemini/skills
+          <div class="code-output">~/.gemini/config/plugins/agent-production-readiness/skills · From ~/.gemini/config/plugins/agent-production-readiness
+  agent-production-readiness:agent-production-readiness: Checks and fixes production readiness of local Google Cloud AI agent projects...
+  agent-production-readiness:prod-ready-doctor: Slash command (/prod-ready-doctor) to run the Production Ready Agent Platform dependency preflight...
+  agent-production-readiness:prod-ready-fix: Slash command (/prod-ready-fix) to interactively configure, preview unified diffs, and apply...
+  agent-production-readiness:prod-ready-report: Slash command (/prod-ready-report) to refresh uv.lock if needed, re-scan the project...
+  agent-production-readiness:prod-ready-scan: Slash command (/prod-ready-scan) to run a read-only Production-Readiness Checklist v4 diagnostic...
+~/.gemini/skills · From ~/.gemini/skills
   google-agents-cli-workflow / scaffold / deploy / eval ...  (from agents-cli setup)</div>
         </div>
 
@@ -2187,18 +2191,28 @@ Shared skills · From ~/.gemini/skills
           <code>/prod-ready-doctor</code>는 <code>brew doctor</code>처럼 필수 도구(<code>agents-cli &ge; 1.5.0</code> · <code>google-agents-cli-*</code> 스킬)와
           일반 인프라 Best Practice(헬스 프로브 · 알림 정책 · Non-Root · 네트워크 보안 등)를 점검하는 공식
           <a href="https://github.com/google/skills/tree/main/skills/cloud" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">Google Cloud 플랫폼 스킬 (<code>google/skills</code>) ↗</a>
-          설치 상태를 한 번에 진단하고, 사용자 동의 후 <strong data-auto-tpl="1">{{TARGET_LABEL}}</strong>용 플랫폼 스킬을 자동 설치합니다.
+          설치 상태를 먼저 <strong>읽기 전용으로 점검</strong>합니다. <strong>미설치 스킬은 자동으로 설치하지 않으며</strong>, 아래 순서대로 점검 결과를 확인한 뒤 <strong>동의해야 설치가 진행</strong>됩니다.
           <em>(Step 4~6 에이전트 체크리스트 점검 자체는 <code>google/skills</code> 없이도 동작하지만, <strong>Step 7 인프라 Best Practice 점검</strong>을 진행하려면 설치해 두는 것이 권장됩니다.)</em>
         </p>
+        <p style="margin:8px 0 6px;"><strong>① 먼저 의존성 및 플랫폼 스킬 설치 현황을 점검합니다 (읽기 전용):</strong></p>
         <div class="code-wrap">
           <div class="code-head">
-            <span class="code-label">Antigravity CLI &gt; command (권장) · 플러그인 슬래시 커맨드로 의존성 점검 및 플랫폼 스킬 설치</span>
+            <span class="code-label">Antigravity CLI &gt; command · ① 의존성 및 플랫폼 스킬 설치 상태 점검</span>
             <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
           </div>
           <pre class="code-pre" data-tpl="/prod-ready-doctor {{TARGET_KEY}}"></pre>
         </div>
+        <p style="margin:10px 0 6px;"><strong>② 미설치 플랫폼 스킬 설치 여부를 물어보면 동의해서 설치를 진행합니다:</strong></p>
+        <div class="code-wrap prompt-card">
+          <div class="code-head">
+            <span class="code-label">Antigravity CLI &gt; reply · ② 미설치 플랫폼 스킬 설치 동의</span>
+            <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
+          </div>
+          <pre class="code-pre" data-tpl="네, 미설치된 플랫폼 스킬을 설치해줘."></pre>
+          <div class="code-output">✅ 설치 완료 → ~/.gemini/skills  (설치 확인 후 /exit 로 터미널 복귀)</div>
+        </div>
         <p style="margin:6px 0 8px;font-size:13px;color:var(--ink-muted);">
-          점검 완료 후 <code>/exit</code>(또는 <code>Ctrl+C</code>)로 터미널로 돌아옵니다.<br/>
+          설치가 끝나면 <code>/exit</code>(또는 <code>Ctrl+C</code>)로 터미널로 돌아옵니다.<br/>
           <span class="track-only" data-track="agent_runtime">설치되는 Agent Runtime 플랫폼 스킬: <code>agent-platform-deploy</code> · <code>agent-platform-agent-registry</code> · <code>agent-platform-access-audit</code> · <code>agent-platform-alert-configuration</code></span>
           <span class="track-only" data-track="cloud_run">설치되는 Cloud Run 플랫폼 스킬: <code>cloud-run-basics</code> · <code>cloud-run-alert-configuration</code> · <code>google-cicd-terraform</code> · <code>google-cloud-waf-security</code></span>
           <span class="track-only" data-track="gke">설치되는 GKE 플랫폼 스킬: <code>gke-reliability</code> · <code>gke-productionize</code> · <code>gke-networking</code> · <code>gke-workload-security</code> · <code>gke-workload-identity</code> · <code>gke-alert-configuration</code></span>
@@ -3361,7 +3375,7 @@ TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/t
         <details class="faq">
           <summary>Q1. Antigravity CLI에서 <code>/prod-ready-doctor</code> 또는 <code>agent-production-readiness</code>를 찾지 못한다고 나와요.</summary>
           <div class="faq-body">
-            <p><code>agy plugin list</code>로 <code>production-ready-agent-platform</code> 플러그인이 설치·활성화되었는지 확인하세요(플러그인 기본 설치 경로는 <code>~/.gemini/config/plugins/</code> 하위이며, 수동 설치 시 <code>~/.gemini/skills/agent-production-readiness/SKILL.md</code>입니다).</p>
+            <p><code>agy plugin list</code>로 <code>agent-production-readiness</code> 플러그인이 설치·활성화되었는지 확인하세요(플러그인 기본 설치 경로는 <code>~/.gemini/config/plugins/agent-production-readiness/</code> 하위이며, 수동 설치 시 <code>~/.gemini/skills/agent-production-readiness/SKILL.md</code>입니다).</p>
           </div>
         </details>
 

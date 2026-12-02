@@ -1790,7 +1790,7 @@ def _evaluate_agent_runtime_engine_legacy(
             + "."
         ),
         (
-            f"[AR-F1 · AR-F2] 관리형 영속 세션 저장 · 관리형 장기 기억 저장 (VertexAiSessionService · VertexAiMemoryBankService): "
+            f"[AR-RS1 · AR-RS2] 관리형 영속 세션 저장 · 관리형 장기 기억 저장 (VertexAiSessionService · VertexAiMemoryBankService): "
             f"별도 Cloud SQL/Redis 없이 agentengine:// 기반 영속 세션 및 장기 메모리를 플랫폼이 기본 제공합니다 "
             f"(현재 ADK_SESSION_SERVICE_URI={env_map.get('ADK_SESSION_SERVICE_URI', 'agentengine://')}"
             + (", contextSpec.memoryBankConfig 활성화 확인됨" if has_memory_bank_cfg else "")
@@ -2428,7 +2428,7 @@ def _evaluate_gke_workload_legacy(
                 "인메모리 세션에 의존하면 멀티턴 대화가 끊어지므로 외부 영속 세션 저장소를 연동해야 합니다."
             ),
             "how_to_fix_title": "외부 영속 세션 서비스 연동",
-            "gcloud_cmd": "python3 ~/.gemini/skills/agent-production-readiness/scripts/prod_ready.py apply <내_로컬_에이전트_폴더> --target gke --items GKE-F1",
+            "gcloud_cmd": "python3 ~/.gemini/skills/agent-production-readiness/scripts/prod_ready.py apply <내_로컬_에이전트_폴더> --target gke --items GKE-RS1",
             "terraform_snippet": (
                 'env { name = "AGENT_ENGINE_SESSION_ID"; value = var.agent_engine_session_id }\n'
                 'env { name = "GOOGLE_CLOUD_AGENT_ENGINE_LOCATION"; value = var.region }'

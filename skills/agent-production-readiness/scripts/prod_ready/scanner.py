@@ -1159,7 +1159,7 @@ def _eval_ar_code_execution(ctx: _Ctx) -> Eval:
 
 def _has_agent_substrate(ctx: _Ctx) -> bool:
     src = ctx.k8s_agent_substrate_yaml + "\n" + ctx.k8s_yaml
-    return bool(re.search(r"ate\.dev/v1alpha1|kind:\s*WorkerPool|kind:\s*ActorTemplate", src))
+    return bool(re.search(r"ate\.dev/v1(?:alpha1)?|kind:\s*WorkerPool|kind:\s*ActorTemplate", src))
 
 
 def _eval_gke_idle_suspend(ctx: _Ctx) -> Eval:

@@ -27,8 +27,8 @@ from prod_ready.scanner import ProjectScanReport, detect_project_mode_and_target
 from prod_ready import deps as deps_mod
 
 _ITEMS_HELP = (
-    "Comma-separated v3 item IDs (e.g. CR-F1,CR-S2 · AR-S3 · GKE-O1) or ALL. "
-    "Legacy v2 ids (C2.1, C4.4, ...) are accepted as aliases; delegated ids (C1.1, C3.1, C4.3, C5.3) map to platform skills; "
+    "Comma-separated v4 item IDs (e.g. CR-RS1,CR-ID3 · AR-ID2 · GKE-RS3,GKE-SF1,GKE-RS4) or ALL (or ALL,AR-ID2 to add Preview/Optional items). "
+    "Legacy v3/v2 ids (CR-F1, C2.1, C4.4, ...) are accepted as aliases; delegated ids (C1.1, C3.1, C4.3, C5.3) map to platform skills; "
     "C6.2 (Gemini retry · endpoint) is ADK optimization (agent code) — out of scope."
 )
 
@@ -41,9 +41,9 @@ def _parse_items(raw: str | None) -> list[str] | None:
 
 
 _CONDITIONS_HELP = (
-    "Workload condition overrides, e.g. 'idle=true,memory=false' (keys: conv, memory, code, tools, idle, delegated). "
-    "`idle` (자주 일시정지·재개하는 상태 유지형 에이전트 → GKE-O2) cannot be detected from code: opt in with idle=true. "
-    "`delegated` (사용자 대신 외부 도구 호출 → AR-S5 · CR-S6 · GKE-S5) is auto-detected from tool credentials; "
+    "Workload condition overrides, e.g. 'idle=true,code=true,memory=false' (keys: conv, memory, code, tools, idle, delegated). "
+    "`idle` (자주 일시정지·재개하는 상태 유지형 에이전트 → GKE-RS4) cannot be detected from code: opt in with idle=true. "
+    "`delegated` (사용자 대신 외부 도구 호출 → COMMON-ID1) is auto-detected from tool credentials; "
     "opt in with delegated=true when undetectable."
 )
 

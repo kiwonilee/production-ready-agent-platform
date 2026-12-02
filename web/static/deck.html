@@ -2380,7 +2380,7 @@ a2a = registry.get_remote_a2a_agent(
         <div class="ctab"><span>3대 런타임별 Agent Gateway 구현 비교</span></div>
         <div class="body">
           <div class="sec">
-            <div class="sechead"><span class="dot"></span>환경별 리소스 · 적용 방식 (<code>AR-SF1 · CR-SF1 · GKE-SF1</code>)</div>
+            <div class="sechead"><span class="dot"></span>환경별 리소스 · 적용 방식 (<code>AR-SF1 · CR-SF1 · GKE-SF2</code>)</div>
             <table class="mini">
               <tr><th>환경</th><th>구성 리소스 &amp; 특징</th><th>Plugin 적용</th></tr>
               <tr>
@@ -2394,7 +2394,7 @@ a2a = registry.get_remote_a2a_agent(
                 <td><b>수동 가이드</b><br/>(YAML/CLI 단계별 안내)</td>
               </tr>
               <tr>
-                <td><img class="prod-icon" src="/static/icons/gke.png" alt="GKE" width="18" height="18"><b>GKE</b><br/><code>GKE-SF1</code></td>
+                <td><img class="prod-icon" src="/static/icons/gke.png" alt="GKE" width="18" height="18"><b>GKE</b><br/><code>GKE-SF2</code></td>
                 <td><b>Ingress</b>: <code>Gateway</code> · <code>GCPAgentGateway</code> · <code>GCPAuthzPolicy</code>(L7) · <code>GCPExtensionBinding</code>(Model Armor)<br/><b>Egress</b>: <code>ambient</code> · <code>GCPBackend</code> · <code>GCPEgressPolicy</code> → SWP</td>
                 <td><b>자동 매니페스트</b><br/>(<code>agent-gateway.yaml</code>)<br/>GKE &ge; <code>1.37.2</code> Rapid</td>
               </tr>
@@ -2418,19 +2418,19 @@ a2a = registry.get_remote_a2a_agent(
 
     <div class="cols">
       <div class="col left">
-        <div class="ctab"><span>Agent Substrate on GKE (<code>ate.dev/v1alpha1</code>)</span></div>
+        <div class="ctab"><span>Agent Substrate on GKE (<code>ate.dev/v1</code>)</span></div>
         <div class="body">
           <div class="sec">
             <div class="sechead"><span class="dot"></span>기존 Pod 모델의 2가지 한계를 동시에 해결</div>
             <ul class="blist compact">
-              <li><b>AI 생성 코드 격리 (<code>GKE-SF2</code>)</b> — LLM이 작성한 Python/셸 코드를 호스트·클러스터 권한과 분리된 격리 런타임에서 실행하고 메타데이터 서버(<code>169.254.169.254</code>) 접근 차단</li>
+              <li><b>AI 생성 코드 격리 (<code>GKE-SF1</code>)</b> — LLM이 작성한 Python/셸 코드를 호스트·클러스터 권한과 분리된 격리 런타임에서 실행하고 메타데이터 서버(<code>169.254.169.254</code>) 접근 차단</li>
               <li><b>유휴 상태 유지형 에이전트 비용 절감 (<code>GKE-RS4</code>)</b> — 사용자 입력·도구 응답을 기다리는 동안 메모리 스냅샷으로 일시정지(suspend)해 컴퓨팅 반납, 재요청 시 <b>&lt;500ms</b> 만에 복원(resume)</li>
               <li><b>초고밀도 수용</b> — 일반 Pod 대비 <b>최대 10배 밀도</b>로 세션별 독립 실행 환경 운영</li>
             </ul>
           </div>
           <div class="sec">
             <div class="sechead"><span class="dot"></span>핵심 리소스 &amp; 클러스터 요건</div>
-            <div class="codebox"><span class="cm"># deployment/k8s/agent-substrate.yaml (ate.dev/v1alpha1)</span>
+            <div class="codebox"><span class="cm"># deployment/k8s/agent-substrate.yaml (ate.dev/v1)</span>
 kind: <span class="kw">WorkerPool</span>           <span class="cm"># 격리 워커 풀 선언</span>
 <span class="cm"># Actor 템플릿 생성: kubectl ate create actor-template ...</span></div>
             <div class="note"><b>필수 제약</b> — <b>GKE Standard &ge; 1.37 (x86) 전용</b>입니다. Autopilot · Extended · E2 혼합 CPU는 미지원이며, 해당 환경에서는 <b>Agent Sandbox</b>를 대안으로 선택합니다.</div>
@@ -2446,13 +2446,13 @@ kind: <span class="kw">WorkerPool</span>           <span class="cm"># 격리 워
             <table class="mini">
               <tr><th>솔루션</th><th>대상 항목</th><th>핵심 특징 · 언제 선택하나?</th></tr>
               <tr>
-                <td><b>Agent Substrate on GKE</b><br/><code>ate.dev/v1alpha1</code></td>
-                <td><code>GKE-SF2</code><br/><code>GKE-RS4</code><br/>(기본 권장)</td>
+                <td><b>Agent Substrate on GKE</b><br/><code>ate.dev/v1</code></td>
+                <td><code>GKE-SF1</code><br/><code>GKE-RS4</code><br/>(기본 권장)</td>
                 <td><b>10배 밀도 · &lt;500ms suspend/resume</b> · 유휴 시간이 긴 상태 유지형 에이전트 + AI 코드 격리 (Standard &ge; 1.37 x86)</td>
               </tr>
               <tr>
                 <td><b>Agent Sandbox on GKE</b><br/><code>agents.x-k8s.io/v1beta1</code></td>
-                <td><code>GKE-SF2</code><br/><code>GKE-RS4</code><br/>(대안)</td>
+                <td><code>GKE-SF1</code><br/><code>GKE-RS4</code><br/>(대안)</td>
                 <td><b>gVisor / microVM + SandboxWarmPool</b> · 상시 실행 에이전트, 사이드카 등 전체 PodSpec, Arm 노드, <b>Autopilot</b> 지원</td>
               </tr>
               <tr>
@@ -2788,7 +2788,7 @@ kind: <span class="kw">WorkerPool</span>           <span class="cm"># 격리 워
         <div class="cl3"><div class="r">Safety &amp; Isolation</div><div class="e">SF · Gateway · 코드 격리</div></div>
         <div class="cc3 ar"><span class="tg warn">관리형 격리</span><div class="m"><b>AR-SF1</b> Agent Gateway<span class="bdg prev">Preview</span> · <b>AR-SF2</b> Code Execution</div><div class="s"><code>AGENT_TO_ANYWHERE</code> AGW(<code>DRY_RUN</code>) · 1초 관리형 코드 실행 + 선택형 <code>COMMON-SF1/SF2</code></div></div>
         <div class="cc3 cr"><span class="tg warn">서버리스 격리</span><div class="m"><b>CR-SF1</b> Agent Gateway<span class="bdg prev">Preview</span> · <b>CR-SF2</b> sandboxes<span class="bdg prev">Preview</span></div><div class="s">AGW for Cloud Run · <code>--sandbox-launcher</code> 코드 격리 + 선택형 <code>COMMON-SF1/SF2</code></div></div>
-        <div class="cc3 gk"><span class="tg warn">커널 격리</span><div class="m"><b>GKE-SF1</b> AGW for GKE<span class="bdg prev">Preview</span> · <b>GKE-SF2</b> Substrate / Sandbox</div><div class="s">Ingress/Ambient Egress + Zero-Metadata 코드 격리 + 선택형 <code>COMMON-SF1/SF2</code></div></div>
+        <div class="cc3 gk"><span class="tg warn">커널 격리</span><div class="m"><b>GKE-SF1</b> Substrate / Sandbox · <b>GKE-SF2</b> AGW for GKE<span class="bdg prev">Preview</span></div><div class="s">Zero-Metadata 코드 격리 + Ingress/Ambient Egress + 선택형 <code>COMMON-SF1/SF2</code></div></div>
       </div>
 
       <div class="crow3 rvbox">
@@ -2899,7 +2899,7 @@ kind: <span class="kw">WorkerPool</span>           <span class="cm"># 격리 워
         <div class="gbody fitbody">
           <ul class="blist compact">
             <li><b>전용 오픈소스 CRD</b> — <code>extensions.agents.x-k8s.io/v1beta1</code> (<code>SandboxTemplate</code> · <code>SandboxWarmPool</code> · <code>SandboxClaim</code>)</li>
-            <li><b>커널 격리 + Pod snapshot</b> — WarmPool · <b>GKE Pod Snapshots</b>(<code>PodSnapshotPolicy</code>, gVisor 전용, 약 3~5초 복원) 지원 — 상시 실행·사이드카·Arm·Autopilot이 필요할 때 <code>GKE-SF2</code>/<code>GKE-RS4</code> 대안</li>
+            <li><b>커널 격리 + Pod snapshot</b> — WarmPool · <b>GKE Pod Snapshots</b>(<code>PodSnapshotPolicy</code>, gVisor 전용, 약 3~5초 복원) 지원 — 상시 실행·사이드카·Arm·Autopilot이 필요할 때 <code>GKE-SF1</code>/<code>GKE-RS4</code> 대안</li>
             <li><b>Zero-Metadata SSRF 차단</b> — <code>169.254.169.254/32</code> 완전 차단 + <code>automountServiceAccountToken: false</code></li>
           </ul>
           <div class="gfoot"><b>적합:</b> 상시 실행 에이전트 · 사이드카/전체 PodSpec · Arm 노드 · Autopilot</div>
@@ -2908,16 +2908,16 @@ kind: <span class="kw">WorkerPool</span>           <span class="cm"># 격리 워
 
       <div class="gcard p3 rvbox">
         <div class="gcard-head">
-          <span class="gcard-kicker">PATTERN 03 · GKE-SF2 기본</span>
+          <span class="gcard-kicker">PATTERN 03 · GKE-SF1 기본</span>
           <span class="gcard-mode">Standard &ge; 1.37 (x86)</span>
         </div>
         <h3>Agent Substrate on GKE</h3>
-        <div class="gsub">AI 생성 코드 격리 실행(GKE-SF2) · 유휴 에이전트 일시정지 · 복원(GKE-RS4)</div>
+        <div class="gsub">AI 생성 코드 격리 실행(GKE-SF1) · 유휴 에이전트 일시정지 · 복원(GKE-RS4)</div>
         <div class="grule"></div>
         <div class="gbody fitbody">
           <ul class="blist compact">
             <li><b>고밀도 집적 · 1초 이내 복원</b> — 유휴 actor의 <b>RAM+디스크 상태를 Cloud Storage(GCS) 스냅샷</b>으로 일시정지 후 1초 이내 재개</li>
-            <li><b>전용 컨트롤 플레인</b> — <code>ate.dev/v1alpha1</code> <code>WorkerPool</code> CRD + <code>kubectl ate</code> <code>ActorTemplate</code></li>
+            <li><b>전용 컨트롤 플레인</b> — <code>ate.dev/v1</code> <code>WorkerPool</code> CRD + <code>kubectl ate</code> <code>ActorTemplate</code></li>
             <li><b>내장 Egress Gateway</b> — suspend 시 열린 소켓 제약 대응 + Zero-Metadata DPv2 <code>NetworkPolicy</code></li>
           </ul>
           <div class="gfoot"><b>제약:</b> GKE Standard &ge; 1.37 · x86 노드 전용 (Autopilot · Arm 미지원)</div>
@@ -3291,7 +3291,7 @@ agy   <span class="cm"># → /prod-ready-doctor · /prod-ready-scan · /prod-rea
     <div class="dm-body single">
       <table class="mini">
         <tr><th>구분</th><th><img class="prod-icon" src="/static/icons/agent-runtime.png" alt="Agent Runtime" width="18" height="18">Agent Runtime</th><th><img class="prod-icon" src="/static/icons/cloud-run.png" alt="Cloud Run" width="18" height="18">Cloud Run</th><th><img class="prod-icon" src="/static/icons/gke.png" alt="GKE" width="18" height="18">GKE</th></tr>
-        <tr><td><b>프로덕션 체크리스트 항목 (v4)</b><br/>점수 · 판정 반영</td><td><i>AR-RS1 관리형 영속 세션 저장은 플랫폼 기본 제공 영역으로 표시</i><br/><code>AR-DO1</code> 프롬프트 미기록 · <code>AR-DO2</code> Online Eval(선택)<br/><code>AR-ID1</code> 에이전트 전용 신원 · 최소 권한<br/><code>AR-ID2</code> Agent Registry 등록<span class="bdg prev">Preview</span><br/><code>AR-SF1</code> Agent Gateway (외부 호출 통제)<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span></td><td><code>CR-RS1</code> 관리형 영속 세션 저장 (VertexAiSessionService)<span class="bdg cond">조건부</span><br/><code>CR-DO1</code> Cloud Trace · 프롬프트 미기록<br/><code>CR-ID1</code> 인증된 호출만 허용<br/><code>CR-ID2</code> 에이전트 전용 신원 · 최소 권한<br/><code>CR-ID3</code> Agent Registry 등록<span class="bdg prev">Preview</span><br/><code>CR-SF1</code> Agent Gateway (외부 호출 통제)<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span></td><td><code>GKE-RS1</code> 관리형 영속 세션 저장 (VertexAiSessionService)<span class="bdg cond">조건부</span><br/><code>GKE-RS3</code> 무중단 종료 (긴 응답 보호)<br/><code>GKE-RS4</code> 에이전트 일시정지 · 복원 (Agent Substrate · Agent Sandbox)<span class="bdg cond">조건부</span><br/><code>GKE-DO1</code> Cloud Trace · 프롬프트 미기록<br/><code>GKE-ID1</code> 에이전트 전용 신원 · 최소 권한<br/><code>GKE-SF2</code> AI 생성 코드 격리 (Agent Substrate · Agent Sandbox)<span class="bdg cond">조건부</span><br/><code>GKE-ID2</code> Agent Registry 등록<span class="bdg prev">Preview</span><br/><code>GKE-SF1</code> Agent Gateway for GKE (외부 호출 통제)<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span></td></tr>
+        <tr><td><b>프로덕션 체크리스트 항목 (v4)</b><br/>점수 · 판정 반영</td><td><i>AR-RS1 관리형 영속 세션 저장은 플랫폼 기본 제공 영역으로 표시</i><br/><code>AR-DO1</code> 프롬프트 미기록 · <code>AR-DO2</code> Online Eval(선택)<br/><code>AR-ID1</code> 에이전트 전용 신원 · 최소 권한<br/><code>AR-ID2</code> Agent Registry 등록<span class="bdg prev">Preview</span><br/><code>AR-SF1</code> Agent Gateway (외부 호출 통제)<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span></td><td><code>CR-RS1</code> 관리형 영속 세션 저장 (VertexAiSessionService)<span class="bdg cond">조건부</span><br/><code>CR-DO1</code> Cloud Trace · 프롬프트 미기록<br/><code>CR-ID1</code> 인증된 호출만 허용<br/><code>CR-ID2</code> 에이전트 전용 신원 · 최소 권한<br/><code>CR-ID3</code> Agent Registry 등록<span class="bdg prev">Preview</span><br/><code>CR-SF1</code> Agent Gateway (외부 호출 통제)<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span></td><td><code>GKE-RS1</code> 관리형 영속 세션 저장 (VertexAiSessionService)<span class="bdg cond">조건부</span><br/><code>GKE-RS3</code> 무중단 종료 (긴 응답 보호)<br/><code>GKE-RS4</code> 에이전트 일시정지 · 복원 (Agent Substrate · Agent Sandbox)<span class="bdg cond">조건부</span><br/><code>GKE-DO1</code> Cloud Trace · 프롬프트 미기록<br/><code>GKE-ID1</code> 에이전트 전용 신원 · 최소 권한<br/><code>GKE-SF1</code> AI 생성 코드 격리 (Agent Substrate · Agent Sandbox)<span class="bdg cond">조건부</span><br/><code>GKE-ID2</code> Agent Registry 등록<span class="bdg prev">Preview</span><br/><code>GKE-SF2</code> Agent Gateway for GKE (외부 호출 통제)<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span></td></tr>
         <tr><td><b>플랫폼 Skill 참조 권장</b><br/>정보성 · 점수 미반영</td><td>PSC Interface (사설 연결)</td><td>스케일링·CPU 할당 · 사이징 · 헬스 프로브 · Direct VPC Egress</td><td>멀티존·PDB·HPA · Pod 리소스 사이징 · Private Nodes·NetworkPolicy · PSS·Non-Root</td></tr>
       </table>
       <div class="dm-note" style="margin-top:12px;"><span class="bdg prev">Preview</span> 및 Tier 3 선택형 항목은 점검·안내는 하지만 Production Ready 판정을 막지 않습니다. 일반 플랫폼 점검은 <a href="https://github.com/google/skills/tree/main/skills/cloud" target="_blank" rel="noopener">google/skills 플랫폼 Skill</a>을 함께 참조하세요.</div>
@@ -3309,7 +3309,7 @@ agy   <span class="cm"># → /prod-ready-doctor · /prod-ready-scan · /prod-rea
         <h4>에이전트 특성 항목 (COMMON-* 6 + 환경 고유 25 = 31개)</h4>
         <table class="mini">
           <tr><th>카테고리</th><th><img class="prod-icon" src="/static/icons/agent-runtime.png" alt="Agent Runtime" width="18" height="18">Agent Runtime</th><th><img class="prod-icon" src="/static/icons/cloud-run.png" alt="Cloud Run" width="18" height="18">Cloud Run</th><th><img class="prod-icon" src="/static/icons/gke.png" alt="GKE" width="18" height="18">GKE</th></tr>
-          <tr><td><b>Runtime &amp; State (RS)</b><br/>세션 · 장기 기억 · 수명주기</td><td><code>AR-RS1</code> 관리형 영속 세션<span class="bdg cond">조건부</span><br/><code>AR-RS2</code> Memory Bank<span class="bdg cond">조건부</span></td><td><code>CR-RS1</code> 관리형 영속 세션<span class="bdg cond">조건부</span><br/><code>CR-RS2</code> Memory Bank<span class="bdg cond">조건부</span></td><td><code>GKE-RS1</code> 관리형 영속 세션<span class="bdg cond">조건부</span><br/><code>GKE-RS2</code> Memory Bank<span class="bdg cond">조건부</span><br/><code>GKE-RS3</code> 무중단 종료<br/><code>GKE-RS4</code> 일시정지·복원<span class="bdg cond">조건부</span></td></tr><tr><td><b>Identity &amp; Governance (ID)</b><br/>전용 신원 · 등록 · 위임</td><td><code>AR-ID1</code> 전용 신원·최소 권한<br/><code>AR-ID2</code> Agent Registry<span class="bdg prev">Preview</span><br/>+ <code>COMMON-ID1</code> 위임 인증<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span></td><td><code>CR-ID1</code> 인증된 호출만<br/><code>CR-ID2</code> 전용 신원·최소 권한<br/><code>CR-ID3</code> Agent Registry<span class="bdg prev">Preview</span><br/>+ <code>COMMON-ID1</code> 위임 인증</td><td><code>GKE-ID1</code> 전용 신원·최소 권한<br/><code>GKE-ID2</code> Agent Registry<span class="bdg prev">Preview</span><br/>+ <code>COMMON-ID1</code> 위임 인증</td></tr><tr><td><b>Safety &amp; Isolation (SF)</b><br/>외부 호출 · 코드 격리 · 가드레일</td><td><code>AR-SF1</code> Agent Gateway<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span><br/><code>AR-SF2</code> Code Execution<span class="bdg cond">조건부</span><br/>+ <code>COMMON-SF1</code> Model Armor(선택)<br/>+ <code>COMMON-SF2</code> HITL(선택)</td><td><code>CR-SF1</code> Agent Gateway<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span><br/><code>CR-SF2</code> sandboxes<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span><br/>+ <code>COMMON-SF1/SF2</code>(선택)</td><td><code>GKE-SF1</code> AGW for GKE<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span><br/><code>GKE-SF2</code> Substrate·Sandbox<span class="bdg cond">조건부</span><br/>+ <code>COMMON-SF1/SF2</code>(선택)</td></tr><tr><td><b>Delivery &amp; Observability (DO)</b><br/>CI/CD · 평가 · 관측성</td><td><code>COMMON-DO1</code> CI/CD · <code>COMMON-DO2</code> 평가 게이트<br/><code>AR-DO1</code> 프롬프트 미기록<br/><code>AR-DO2</code> Online Eval(선택)<br/><code>COMMON-DO3</code> BigQuery 분석(선택)</td><td><code>COMMON-DO1</code> CI/CD · <code>COMMON-DO2</code> 평가 게이트<br/><code>CR-DO1</code> Cloud Trace·미기록<br/><code>COMMON-DO3</code> BigQuery 분석(선택)</td><td><code>COMMON-DO1</code> CI/CD · <code>COMMON-DO2</code> 평가 게이트<br/><code>GKE-DO1</code> Cloud Trace·미기록<br/><code>COMMON-DO3</code> BigQuery 분석(선택)</td></tr>
+          <tr><td><b>Runtime &amp; State (RS)</b><br/>세션 · 장기 기억 · 수명주기</td><td><code>AR-RS1</code> 관리형 영속 세션<span class="bdg cond">조건부</span><br/><code>AR-RS2</code> Memory Bank<span class="bdg cond">조건부</span></td><td><code>CR-RS1</code> 관리형 영속 세션<span class="bdg cond">조건부</span><br/><code>CR-RS2</code> Memory Bank<span class="bdg cond">조건부</span></td><td><code>GKE-RS1</code> 관리형 영속 세션<span class="bdg cond">조건부</span><br/><code>GKE-RS2</code> Memory Bank<span class="bdg cond">조건부</span><br/><code>GKE-RS3</code> 무중단 종료<br/><code>GKE-RS4</code> 일시정지·복원<span class="bdg cond">조건부</span></td></tr><tr><td><b>Identity &amp; Governance (ID)</b><br/>전용 신원 · 등록 · 위임</td><td><code>AR-ID1</code> 전용 신원·최소 권한<br/><code>AR-ID2</code> Agent Registry<span class="bdg prev">Preview</span><br/>+ <code>COMMON-ID1</code> 위임 인증<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span></td><td><code>CR-ID1</code> 인증된 호출만<br/><code>CR-ID2</code> 전용 신원·최소 권한<br/><code>CR-ID3</code> Agent Registry<span class="bdg prev">Preview</span><br/>+ <code>COMMON-ID1</code> 위임 인증</td><td><code>GKE-ID1</code> 전용 신원·최소 권한<br/><code>GKE-ID2</code> Agent Registry<span class="bdg prev">Preview</span><br/>+ <code>COMMON-ID1</code> 위임 인증</td></tr><tr><td><b>Safety &amp; Isolation (SF)</b><br/>외부 호출 · 코드 격리 · 가드레일</td><td><code>AR-SF1</code> Agent Gateway<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span><br/><code>AR-SF2</code> Code Execution<span class="bdg cond">조건부</span><br/>+ <code>COMMON-SF1</code> Model Armor(선택)<br/>+ <code>COMMON-SF2</code> HITL(선택)</td><td><code>CR-SF1</code> Agent Gateway<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span><br/><code>CR-SF2</code> sandboxes<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span><br/>+ <code>COMMON-SF1/SF2</code>(선택)</td><td><code>GKE-SF1</code> Substrate·Sandbox<span class="bdg cond">조건부</span><br/><code>GKE-SF2</code> AGW for GKE<span class="bdg cond">조건부</span><span class="bdg prev">Preview</span><br/>+ <code>COMMON-SF1/SF2</code>(선택)</td></tr><tr><td><b>Delivery &amp; Observability (DO)</b><br/>CI/CD · 평가 · 관측성</td><td><code>COMMON-DO1</code> CI/CD · <code>COMMON-DO2</code> 평가 게이트<br/><code>AR-DO1</code> 프롬프트 미기록<br/><code>AR-DO2</code> Online Eval(선택)<br/><code>COMMON-DO3</code> BigQuery 분석(선택)</td><td><code>COMMON-DO1</code> CI/CD · <code>COMMON-DO2</code> 평가 게이트<br/><code>CR-DO1</code> Cloud Trace·미기록<br/><code>COMMON-DO3</code> BigQuery 분석(선택)</td><td><code>COMMON-DO1</code> CI/CD · <code>COMMON-DO2</code> 평가 게이트<br/><code>GKE-DO1</code> Cloud Trace·미기록<br/><code>COMMON-DO3</code> BigQuery 분석(선택)</td></tr>
         </table>
       </div>
       <div>
@@ -3363,7 +3363,7 @@ mcp_tools = registry.get_mcp_toolset(
   <template id="detail-gke-security">
     <div class="dm-head">
       <div class="dm-k">DETAIL · APPENDIX A3</div>
-      <div class="dm-title">GKE 3대 실행 패턴별 보안 · 메타데이터 서버 불변식 (GKE-SF2 · GKE-SF1)</div>
+      <div class="dm-title">GKE 3대 실행 패턴별 보안 · 메타데이터 서버 불변식 (GKE-SF1 · GKE-SF2)</div>
       <div class="dm-sub">Standard Pods와 Agent Sandbox/Substrate는 메타데이터 서버(169.254.169.254) 정책이 정반대입니다</div>
     </div>
     <div class="dm-body single">

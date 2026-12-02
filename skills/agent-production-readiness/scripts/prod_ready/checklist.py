@@ -668,10 +668,11 @@ def _canonical_legacy(token: str) -> str:
 
 @dataclass
 class ItemSelection:
-    """Result of resolving a user selection (``--items``) against the v3 catalog."""
+    """Result of resolving a user selection (``--items``) against the v4 catalog."""
 
     ids: list[str]
     explicit: bool
+    explicit_extras: list[str] = field(default_factory=list)
     delegated_legacy: list[str] = field(default_factory=list)
     out_of_scope_legacy: list[str] = field(default_factory=list)
     unknown: list[str] = field(default_factory=list)
@@ -679,25 +680,39 @@ class ItemSelection:
 
 
 def resolve_item_selection(requested: list[str] | None, target: TargetType | None = None) -> ItemSelection:
-    """Resolves 'ALL', v3 ids, and legacy ``C*`` aliases — scoped to ``target`` when supplied."""
+    """Resolves 'ALL', v4 ids, and legacy ``v3/C*`` aliases — scoped to ``target`` when supplied.
+
+    Supports combining ``ALL`` with explicit opt-in IDs (e.g. ``ALL,AR-ID2`` or ``ALL,CR-ID3``):
+    in that case ``explicit`` stays ``False`` (so default filtering still applies to other Preview/
+    Optional items), while explicitly named extra IDs are returned in ``explicit_extras``.
+    """
     pool = get_items_for_target(target) if target is not None else CHECKLIST_ITEMS
     allowed = [item.id for item in pool]
     allowed_set = set(allowed)
 
     tokens = [t.strip().upper() for t in (requested or []) if t and t.strip()]
-    if not tokens or "ALL" in tokens:
+    if not tokens:
+        return ItemSelection(ids=allowed, explicit=False)
+
+    has_all = "ALL" in tokens
+    explicit_tokens = [t for t in tokens if t != "ALL"]
+    if has_all and not explicit_tokens:
         return ItemSelection(ids=allowed, explicit=False)
 
     resolved: list[str] = []
     seen: set[str] = set()
-    sel = ItemSelection(ids=resolved, explicit=True)
+    sel = ItemSelection(
+        ids=list(allowed) if has_all else resolved,
+        explicit=not has_all,
+        explicit_extras=resolved if has_all else [],
+    )
 
     def _add(item_id: str) -> None:
         if item_id in allowed_set and item_id not in seen:
             seen.add(item_id)
             resolved.append(item_id)
 
-    for token in tokens:
+    for token in explicit_tokens:
         if token in ITEM_BY_ID:
             _add(token)
             continue

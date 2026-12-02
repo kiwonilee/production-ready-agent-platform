@@ -1096,7 +1096,8 @@ def _evaluate_cloud_run_service_legacy(
     timeout_sec = int(str(raw_timeout).rstrip("s")) if str(raw_timeout).rstrip("s").isdigit() else 300
     sa_email = tmpl_spec.get("serviceAccountName", "") or tmpl_spec.get("serviceAccount", "")
     functional_type = str(
-        meta_ann.get("run.googleapis.com/functional-type")
+        meta_ann.get("apphub.cloud.google.com/functional-type")
+        or meta_ann.get("run.googleapis.com/functional-type")
         or svc.get("functionalType")
         or ""
     ).strip()
@@ -2186,7 +2187,7 @@ def _evaluate_gke_workload_legacy(
     autopilot_substrate_conflict = (is_autopilot is True) and is_substrate_pattern
     if is_substrate_pattern:
         exec_pattern = "agent_substrate"
-        exec_pattern_label = "Agent Substrate on GKE (ate.dev/v1alpha1)"
+        exec_pattern_label = "Agent Substrate on GKE (ate.dev/v1)"
     elif is_sandbox_pattern:
         exec_pattern = "agent_sandbox"
         exec_pattern_label = "Agent Sandbox on GKE (샌드박스 격리)"

@@ -121,18 +121,22 @@ def select_patch_items(
     selected_items: list[str] | None,
     conditions: dict[str, bool] | None = None,
 ) -> list[str]:
-    """Returns the v3 ids whose patches should run.
+    """Returns the v4 ids whose patches should run.
 
     Implicit selection (``None`` / ``ALL``) skips Preview items and conditional items whose workload
     condition is not met (auto-detected, or ``conditions`` overrides such as ``{"idle": True}``).
-    Explicitly listed ids are always honoured.
+    Explicitly listed ids — including extras combined with ``ALL`` (e.g. ``ALL,AR-ID2``) — are always honoured.
     """
     sel = resolve_item_selection(selected_items, target=target)
     if sel.explicit:
         return list(sel.ids)
+    explicit_extras = set(sel.explicit_extras)
     conds = detect_workload_conditions(root, overrides=conditions)
     chosen: list[str] = []
     for item_id in sel.ids:
+        if item_id in explicit_extras:
+            chosen.append(item_id)
+            continue
         spec = ITEM_BY_ID[item_id]
         if spec.preview or spec.grade == "optional":
             continue
@@ -898,12 +902,13 @@ resource "google_project_iam_member" "agent_identity_roles" {
     else:
         agent_identity_iam_block = '''# [C4.2] Least-privilege IAM roles bound directly to the Cloud Run Agent Identity (SPIFFE ID).
 # Replaces custom runtime Service Account (IDENTITY_TYPE_AGENT_IDENTITY is mutually exclusive with service_account).
-# Pass -var="organization_id=<ORG_ID>" for org-backed projects; leave empty ("") for org-less projects.
+# Auto-detects org_id from data.google_project.project (pass -var="organization_id=<ORG_ID>" for folder-nested projects).
 locals {
+  agent_identity_org_id = var.organization_id != "" ? var.organization_id : try(data.google_project.project.org_id, "")
   agent_identity_trust_domain = (
-    var.organization_id != ""
-    ? "agents.global.org-${var.organization_id}.system.id.goog"
-    : "agents.global.project-${data.google_project.project.number}.system.id.goog"
+    local.agent_identity_org_id != ""
+    ? "agents.global.org-${local.agent_identity_org_id}.system.id.goog"
+    : "agents.global.proj-${data.google_project.project.number}.system.id.goog"
   )
   agent_identity_principal = "principal://${local.agent_identity_trust_domain}/resources/run/projects/${data.google_project.project.number}/locations/${var.region}/services/${google_cloud_run_v2_service.app.name}"
 }
@@ -1468,6 +1473,128 @@ resource "kubernetes_network_policy_v1" "agent_egress_guard" {
             txt = path.read_text(encoding="utf-8")
             applied = []
 
+            # [GKE Standard Conversion] Convert agents-cli Autopilot cluster to GKE Standard >= 1.37 (Rapid)
+            # + dedicated uniform non-E2 x86 node pool when explicitly requested (gke_cluster_mode="standard"
+            # or gke_execution_pattern="agent_substrate"). Required for Agent Substrate on GKE.
+            want_standard = params.gke_cluster_mode == "standard" or pattern == "agent_substrate"
+            if want_standard and re.search(r"\benable_autopilot\s*=\s*true\b", txt):
+                m_cluster = re.search(r'(?m)^(?:#[^\n]*\n)*resource\s+"google_container_cluster"\s+"app"\s*\{', txt)
+                if m_cluster:
+                    brace_start = txt.find("{", m_cluster.start())
+                    depth = 0
+                    end_pos = -1
+                    for pos in range(brace_start, len(txt)):
+                        ch = txt[pos]
+                        if ch == "{":
+                            depth += 1
+                        elif ch == "}":
+                            depth -= 1
+                            if depth == 0:
+                                end_pos = pos + 1
+                                break
+                    if end_pos != -1:
+                        substrate_nodes = pattern == "agent_substrate" or "SUBSTRATE" in item_ids
+                        node_machine_type = "n2-standard-4" if substrate_nodes else "e2-standard-4"
+                        release_ch = "RAPID" if substrate_nodes else "REGULAR"
+                        node_labels_cfg = (
+                            '\n    labels = {\n      "agent-substrate.gke.io/pool" = "workers"\n    }'
+                            if substrate_nodes
+                            else ""
+                        )
+                        gvisor_node_cfg = (
+                            "\n    sandbox_config {\n      sandbox_type = \"gvisor\"\n    }"
+                            if params.gke_enable_gvisor
+                            else ""
+                        )
+                        std_cluster_block = f'''# GKE Standard Regional Cluster (>= 1.37 Rapid · Dataplane V2 · Workload Identity · Shielded Nodes · GMP)
+# Converted from Autopilot for Agent Substrate on GKE (Standard >= 1.37 + uniform non-E2 x86 node pool)
+resource "google_container_cluster" "app" {{
+  name     = var.project_name
+  location = var.region
+  project  = var.project_id
+
+  network    = google_compute_network.gke_network.name
+  subnetwork = google_compute_subnetwork.gke_subnet.name
+
+  remove_default_node_pool = true
+  initial_node_count       = 1
+  datapath_provider        = "ADVANCED_DATAPATH" # Dataplane V2 (required for Agent Substrate & NetworkPolicy)
+  enable_shielded_nodes    = true
+
+  # Ensure temporary default-pool satisfies org policy constraints/compute.requireShieldedVm before removal
+  node_config {{
+    shielded_instance_config {{
+      enable_secure_boot          = true
+      enable_integrity_monitoring = true
+    }}
+  }}
+
+  release_channel {{
+    channel = "{release_ch}"
+  }}
+
+  workload_identity_config {{
+    workload_pool = "${{var.project_id}}.svc.id.goog"
+  }}
+
+  monitoring_config {{
+    managed_prometheus {{
+      enabled = true
+    }}
+  }}
+
+  # Use private nodes (no external IPs) for security and org policy compliance
+  private_cluster_config {{
+    enable_private_nodes    = true
+    enable_private_endpoint = false
+  }}
+
+  ip_allocation_policy {{
+    # Let GKE auto-assign secondary ranges for pods and services
+  }}
+
+  deletion_protection = false
+
+  depends_on = [
+    resource.google_project_service.services,
+  ]
+}}
+
+resource "google_container_node_pool" "agent_nodes" {{
+  name     = "${{var.project_name}}-pool"
+  project  = var.project_id
+  location = var.region
+  cluster  = google_container_cluster.app.name
+
+  autoscaling {{
+    min_node_count = 1
+    max_node_count = 3
+  }}
+
+  node_config {{
+    machine_type = "{node_machine_type}"
+    disk_type    = "pd-balanced"
+    image_type   = "COS_CONTAINERD"
+    oauth_scopes = ["https://www.googleapis.com/auth/cloud-platform"]{node_labels_cfg}
+    shielded_instance_config {{
+      enable_secure_boot          = true
+      enable_integrity_monitoring = true
+    }}
+    workload_metadata_config {{
+      mode = "GKE_METADATA"
+    }}{gvisor_node_cfg}
+  }}
+}}'''
+                        txt = txt[: m_cluster.start()] + std_cluster_block + txt[end_pos:]
+                        # Ensure Kubernetes resources wait for the Standard node pool before rolling out Pods
+                        txt = re.sub(
+                            r'(resource\s+"kubernetes_namespace_v1"\s+"app"\s*\{[\s\S]*?depends_on\s*=\s*\[google_container_cluster\.app)(\])',
+                            r'\1, google_container_node_pool.agent_nodes\2',
+                            txt,
+                            count=1,
+                        )
+                        applied.append("SUBSTRATE" if "SUBSTRATE" in item_ids else ("SANDBOX" if "SANDBOX" in item_ids else "C1.1"))
+
             # [C4.4] Header advisory (standard_pods / agent_sandbox / agent_substrate)
             if "C4.4" in item_ids and "# [C4.4" not in txt:
                 compat_warn = ""
@@ -1757,13 +1884,14 @@ resource "kubernetes_network_policy_v1" "agent_egress_guard" {
             )
             if use_standard:
                 node_machine_type = "n2-standard-4" if substrate_nodes else "e2-standard-4"
+                release_ch = "RAPID" if substrate_nodes else "REGULAR"
                 node_labels_cfg = (
                     '\n    labels = {\n      "agent-substrate.gke.io/pool" = "workers"\n    }'
                     if substrate_nodes
                     else ""
                 )
                 cluster_block = f'''# GKE Standard Regional Cluster (Dataplane V2 + Workload Identity + Shielded Nodes + GMP)
-# Note: Required for Agent Substrate (GKE Standard >= 1.37, non-E2 nodes) or custom GPU/TPU/gVisor node pools.
+# Note: Required for Agent Substrate (GKE Standard >= 1.37 Rapid, non-E2 nodes) or custom GPU/TPU/gVisor node pools.
 resource "google_container_cluster" "app" {{
   name     = var.project_name
   location = var.region
@@ -1777,8 +1905,15 @@ resource "google_container_cluster" "app" {{
   datapath_provider        = "ADVANCED_DATAPATH" # Dataplane V2 (eBPF NetworkPolicy + logging)
   enable_shielded_nodes    = true
 
+  node_config {{
+    shielded_instance_config {{
+      enable_secure_boot          = true
+      enable_integrity_monitoring = true
+    }}
+  }}
+
   release_channel {{
-    channel = "REGULAR"
+    channel = "{release_ch}"
   }}
 
   workload_identity_config {{
@@ -1816,6 +1951,7 @@ resource "google_container_node_pool" "agent_nodes" {{
 
   node_config {{
     machine_type = "{node_machine_type}"
+    disk_type    = "pd-balanced"
     image_type   = "COS_CONTAINERD"
     oauth_scopes = ["https://www.googleapis.com/auth/cloud-platform"]{node_labels_cfg}
     shielded_instance_config {{
@@ -2307,7 +2443,7 @@ resource "kubernetes_service_v1" "app" {{
                                 count=1,
                                 flags=re.MULTILINE,
                             )
-                    if "IDENTITY_TYPE_AGENT_IDENTITY" not in txt:
+                    if not re.search(r'^\s*identity_type\s*=\s*"IDENTITY_TYPE_AGENT_IDENTITY"', txt, flags=re.MULTILINE):
                         wi_block = (
                             '    # [CR-ID3] Agent Identity (SPIFFE ID) & Agent Registry Auto-Registration (Preview, immutable)\n'
                             '    # Pre-grant least-privilege IAM roles to the SPIFFE principal before migrating live traffic (--no-traffic).\n'
@@ -3153,7 +3289,7 @@ variable "agent_gateway_enforcement_mode" {{
                             'ingress             = "INGRESS_TRAFFIC_ALL"\n  functional_type     = "FUNCTIONAL_TYPE_AGENT" # [CR-ID3] Auto-register in Agent Registry (immutable; requires IDENTITY_TYPE_AGENT_IDENTITY)',
                             1,
                         )
-                    if "IDENTITY_TYPE_AGENT_IDENTITY" not in txt:
+                    if not re.search(r'^\s*identity_type\s*=\s*"IDENTITY_TYPE_AGENT_IDENTITY"', txt, flags=re.MULTILINE):
                         wi_block = (
                             '    # [CR-ID3] Agent Identity (SPIFFE ID) & Agent Registry Auto-Registration (Preview, immutable)\n'
                             '    workload_identity_config {\n'
@@ -3601,20 +3737,25 @@ def _prepare_gke_k8s_manifests(
         else "standard_pods"
     )
 
-    # [GKE-S2] AI-generated code isolation: Agent Substrate (GKE Standard) or Agent Sandbox (Autopilot)
+    # [GKE-SF1 / GKE-RS4] AI-generated code isolation & idle suspend/resume:
+    # Agent Substrate (GKE Standard >= 1.37) vs Agent Sandbox (Autopilot-compatible alternative).
+    # Note: if user explicitly requested gke_cluster_mode="standard" or pattern="agent_substrate",
+    # service.tf is converted to GKE Standard in the same apply pass, so autopilot=False.
+    tf_txt = ""
+    svc_path = root / resolve_terraform_rel_dir(root) / "service.tf"
+    if svc_path.exists():
+        tf_txt = svc_path.read_text(encoding="utf-8")
+    explicit_standard = params.gke_cluster_mode == "standard" or pattern == "agent_substrate"
+    autopilot = (
+        False
+        if explicit_standard
+        else (bool(re.search(r"\benable_autopilot\s*=\s*true\b", tf_txt)) if tf_txt else params.gke_cluster_mode != "standard")
+    )
     code_pattern = pattern
     if "SANDBOX" in item_ids and pattern == "standard_pods":
-        tf_txt = ""
-        svc_path = root / resolve_terraform_rel_dir(root) / "service.tf"
-        if svc_path.exists():
-            tf_txt = svc_path.read_text(encoding="utf-8")
-        autopilot = (
-            bool(re.search(r"\benable_autopilot\s*=\s*true\b", tf_txt))
-            if tf_txt
-            else params.gke_cluster_mode != "standard"
-        )
         code_pattern = "agent_sandbox" if autopilot else "agent_substrate"
-    # [GKE-O2] Idle suspend/resume is an Agent Substrate capability → always the Substrate manifest
+    # [GKE-RS4] Idle suspend/resume is an Agent Substrate capability → always generate Substrate manifest
+    # (on Autopilot without explicit Standard conversion, scanner flags AMBER advising GKE Standard >= 1.37)
     if "SUBSTRATE" in item_ids:
         code_pattern = "agent_substrate"
     want_code_isolation = bool(item_ids & {"SANDBOX", "C4.3", "SUBSTRATE"})
@@ -3941,23 +4082,26 @@ spec:
             ["C4.3", "SANDBOX"],
         )
 
-    # 4. [C4.3 / C4.4] Agent Substrate on GKE (ate.dev/v1alpha1 WorkerPool + kubectl ate ActorTemplate)
+    # 4. [GKE-SF1 / GKE-RS4] Agent Substrate on GKE v1.0 (ate.dev/v1 WorkerPool + kubectl ate ActorTemplate)
     elif want_code_isolation and code_pattern == "agent_substrate":
         record(
             "deployment/k8s/agent-substrate.yaml",
-            f'''# [C4.3 / C4.4] Agent Substrate on GKE (ate.dev/v1alpha1)
+            f'''# [GKE-SF1 / GKE-RS4] Agent Substrate on GKE (ate.dev/v1)
 #
-# CRITICAL REQUIREMENTS & LIMITATIONS (docs.cloud.google.com/kubernetes-engine/ai-ml/about-agent-substrate):
+# CRITICAL REQUIREMENTS & LIMITATIONS (docs.cloud.google.com/kubernetes-engine/ai-ml/install-overview-substrate):
 #   1. GKE Standard >= 1.37 ONLY — Autopilot, Extended release channel, and E2 mixed-CPU machine types are NOT supported.
-#   2. Provision a dedicated system node pool (tainted for Agent Substrate control plane) + worker node pools (N2/C3/N4).
-#   3. Delivers 10x agent density and <500ms RAM+disk suspend/resume (open TCP sockets do NOT survive suspend).
-#      NOTE: Agent Substrate does NOT auto-suspend idle actors; your orchestrator/app triggers suspend/resume explicitly via `kubectl ate` / Substrate API.
-#   4. Agent Gateway for GKE is NOT yet supported on Agent Substrate; use Agent Substrate's built-in Egress Gateway
+#   2. Cluster must run Dataplane V2 + Workload Identity + uniform x86 nodes (n2-standard-4 / c3-standard-4).
+#   3. Install Agent Substrate control plane onto your GKE Standard >= 1.37 cluster first:
+#        curl -sSL https://raw.githubusercontent.com/ai-on-gke/substrate-gke/main/install.sh | bash
+#      (or use pre-built release images from ghcr.io/agent-substrate/substrate:v1.0.1 via ate-setup)
+#   4. Delivers 10x agent density and <500ms RAM+disk suspend/resume (open TCP sockets do NOT survive suspend).
+#      NOTE: Agent Substrate does NOT auto-suspend idle actors; your orchestrator/app triggers suspend/resume via `kubectl ate` / Substrate API.
+#   5. Agent Gateway for GKE is NOT yet supported on Agent Substrate; use Agent Substrate's built-in Egress Gateway
 #      (default-deny FQDN EgressPolicy + in-transit credential injection) and the Zero-Metadata/RFC1918 NetworkPolicy below.
 #
 # Step 1: Apply Kubernetes CRDs below via `kubectl apply -f deployment/k8s/agent-substrate.yaml`
 ---
-apiVersion: ate.dev/v1alpha1
+apiVersion: ate.dev/v1
 kind: WorkerPool
 metadata:
   name: {project_name}-substrate-pool
@@ -3965,9 +4109,19 @@ metadata:
   labels:
     workload: {project_name}-agent
 spec:
-  replicas: 3
-  # Replace with your Agent Substrate gVisor worker image (see docs.cloud.google.com/filestore/docs/agent-substrate)
-  workerImage: ko://github.com/agent-substrate/substrate/cmd/ateom-gvisor
+  replicas: 2
+  # Official Agent Substrate v1.0.1 pre-built gVisor worker image (replace with your Artifact Registry mirror in air-gapped envs)
+  workerImage: ghcr.io/agent-substrate/substrate/ateworker-gvisor:v1.0.1
+  sandboxClasses:
+    - name: gvisor
+  template:
+    resources:
+      limits:
+        cpu: "1"
+        memory: 1Gi
+      requests:
+        cpu: 250m
+        memory: 1Gi
 ---
 # Strict Zero-Metadata & Zero-RFC1918 Egress NetworkPolicy for Agent Substrate Workers/Actors
 apiVersion: networking.k8s.io/v1
@@ -4021,6 +4175,7 @@ spec:
 # Save the snippet below as `actor-template.yaml` and register with:
 #   kubectl ate create atespace {project_name}
 #   kubectl ate create actor-template -f actor-template.yaml
+#   kubectl ate create actor {project_name}-1 -a {project_name} --template {project_name}-actor-template
 # ==============================================================================
 # metadata:
 #   atespace: {project_name}
@@ -4030,25 +4185,20 @@ spec:
 #     workload: {project_name}-agent
 # containers:
 # - name: agent
-#   image: REGION-docker.pkg.dev/PROJECT_ID/{project_name}/{project_name}:latest
-#   readyz:
+#   # Must be pinned by @sha256 digest (mutable tags like :latest are rejected because image changes invalidate snapshots)
+#   image: REGION-docker.pkg.dev/PROJECT_ID/{project_name}/{project_name}@sha256:REPLACE_WITH_IMAGE_DIGEST
+#   wakeupProbe:
 #     httpGet:
 #       path: /list-apps
 #       port: 8080
-#   # Optional: Mount Filestore Agent Volumes (CSIDriverConfig + substrate-volumepool-sc)
-#   # volumeMounts:
-#   # - name: shared-storage
-#   #   mountPath: /mnt/shared
-# sandboxConfig:
-#   sandboxClass: SANDBOX_CLASS_GVISOR
-#   configName: gvisor-default
-# snapshotsConfig:
-#   storageLocation: gs://REPLACE_WITH_SNAPSHOT_BUCKET/{project_name}
-# # volumes:
-# # - name: shared-storage
-# #   externalVolumeTemplate:
-# #     capacity: 5Gi
-# #     storageClassName: substrate-volumepool-sc
+# resources:
+#   limits:
+#     cpuMillicores: 1000
+#     memoryBytes: 536870912
+# snapshotConfig:
+#   preferredFidelity: SNAPSHOT_FIDELITY_MEMORY
+#   # Optional override; defaults to ate-api-server --snapshot-location (gs://<snapshot-bucket>/)
+#   # storageLocation: gs://REPLACE_WITH_SNAPSHOT_BUCKET/{project_name}
 ''',
             ["C4.3", "SANDBOX", "SUBSTRATE"],
         )

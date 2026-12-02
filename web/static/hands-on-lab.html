@@ -1744,7 +1744,7 @@
       <div class="card card-pad">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <span id="sidebarTrackBadge" class="pill pill-navy mono">Agent Runtime</span>
-          <span id="sidebarProgressLabel" class="mono" style="font-size:12.5px;font-weight:700;color:var(--accent);">0 / 12 완료 (0%)</span>
+          <span id="sidebarProgressLabel" class="mono" style="font-size:12.5px;font-weight:700;color:var(--accent);">0 / 10 완료 (0%)</span>
         </div>
 
         <div class="progress-track">
@@ -1752,7 +1752,7 @@
         </div>
 
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(66,133,244,0.12);">
-          <div style="font-size:11.5px;font-weight:700;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;">실습 목차 (Step 0 ~ Step 11)</div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;">실습 목차 (Step 0 ~ Step 9)</div>
           <ul id="stepNavList" class="step-nav"></ul>
         </div>
       </div>
@@ -1790,25 +1790,17 @@
         <button type="button" class="stage-node" data-stage="deploy" onclick="goToStep(8)">
           <span class="stage-num">3</span>
           <span class="stage-text">
-            <span class="stage-name">Deploy</span>
-            <span class="stage-sub" id="pipelineDeploySub">Cloud Run 배포</span>
-          </span>
-        </button>
-        <span class="stage-arrow" aria-hidden="true">→</span>
-        <button type="button" class="stage-node" data-stage="runtime_audit" onclick="goToStep(9)">
-          <span class="stage-num">4</span>
-          <span class="stage-text">
-            <span class="stage-name">Runtime Audit</span>
-            <span class="stage-sub">라이브 점검</span>
+            <span class="stage-name">Deploy &amp; Verify</span>
+            <span class="stage-sub" id="pipelineDeploySub">Cloud Run 배포 · 검증</span>
           </span>
         </button>
       </nav>
 
-      <!-- ==================== STEP 0 (배포 환경 선택 · Step 1~11에서는 숨김) ==================== -->
+      <!-- ==================== STEP 0 (배포 환경 선택 · Step 1~9에서는 숨김) ==================== -->
       <section class="card card-pad-lg env-picker lab-step" data-step="0" id="step-0" aria-label="배포 환경 선택">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 0 / 11</span>
+            <span class="pill pill-navy mono">STEP 0 / 9</span>
             <span class="pill pill-gray mono">SETUP</span>
             <span class="pill pill-common">모든 환경 선택</span>
             <span class="pill pill-gray mono">약 1분</span>
@@ -1819,7 +1811,7 @@
 
         <div id="envPicker">
           <div class="env-picker-head">
-            <p><strong>먼저 배포 환경을 선택하세요.</strong> 선택한 환경에 맞춰 Step 1(실습 환경 준비)부터 ADK 기반 Agent 스캐폴딩 · 배포 · 런타임 점검 · 정리까지 <strong>해당 환경의 내용만</strong> 표시됩니다. Step 1 이후에는 이 화면이 숨겨지고 선택한 환경이 유지되며, 좌측 Step 0에서 언제든 바꿀 수 있습니다.</p>
+            <p><strong>먼저 배포 환경을 선택하세요.</strong> 선택한 환경에 맞춰 Step 1(실습 환경 준비)부터 ADK 기반 Agent 스캐폴딩 · 배포 · 동작 검증 · 정리까지 <strong>해당 환경의 내용만</strong> 표시됩니다. Step 1 이후에는 이 화면이 숨겨지고 선택한 환경이 유지되며, 좌측 Step 0에서 언제든 바꿀 수 있습니다.</p>
           </div>
           <div class="ck-track-switch" role="tablist" aria-label="배포 환경 선택">
             <button type="button" class="ck-track-btn" role="tab" aria-selected="false" data-top-track="agent_runtime" onclick="setTrack('agent_runtime')"><img class="ck-tb-icon" src="/static/icons/agent-runtime.png" alt="Agent Runtime" width="44" height="44"><span class="ck-tb-name">Agent Runtime</span><span class="ck-tb-sub">Fully Managed · 에이전트 전용 런타임</span></button>
@@ -1881,7 +1873,7 @@
         </div>
 
         <div class="step-footer">
-          <span style="font-size:13px;color:var(--ink-faint);">선택한 환경은 Step 1~11 동안 고정되며 좌측 <strong>Step 0</strong>에서 언제든 바꿀 수 있습니다.</span>
+          <span style="font-size:13px;color:var(--ink-faint);">선택한 환경은 Step 1~9 동안 고정되며 좌측 <strong>Step 0</strong>에서 언제든 바꿀 수 있습니다.</span>
           <button class="btn btn-primary" onclick="completeAndNext(0)">선택한 <span data-auto-tpl="1">{{TARGET_LABEL}}</span> 환경으로 Step 1 시작 →</button>
         </div>
       </section>
@@ -1890,7 +1882,7 @@
       <section class="card card-pad-lg lab-step" data-step="1" id="step-1">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 1 / 11</span>
+            <span class="pill pill-navy mono">STEP 1 / 9</span>
             <span class="pill pill-gray mono">SETUP</span>
             <span class="pill pill-env" data-auto-tpl="1">{{TARGET_LABEL}} 환경 기준</span>
             <span class="pill pill-gray mono">약 5분</span>
@@ -2108,7 +2100,7 @@ gcloud services enable \
       <section class="card card-pad-lg lab-step" data-step="2" id="step-2">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 2 / 11</span>
+            <span class="pill pill-navy mono">STEP 2 / 9</span>
             <span class="pill pill-gray mono">SETUP</span>
             <span class="pill pill-common">모든 환경 공통</span>
             <span class="pill pill-gray mono">약 3분</span>
@@ -2265,7 +2257,7 @@ python3 &quot;$PROD_READY_PY&quot; doctor . \
       <section class="card card-pad-lg lab-step" data-step="3" id="step-3">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 3 / 11</span>
+            <span class="pill pill-navy mono">STEP 3 / 9</span>
             <span class="pill pill-gray mono">SETUP</span>
             <span class="pill pill-env" data-auto-tpl="1">{{TARGET_LABEL}} 전용</span>
             <span class="pill pill-gray mono">약 6분</span>
@@ -2385,7 +2377,7 @@ Local server stopped.</div>
       <section class="card card-pad-lg lab-step" data-step="4" id="step-4">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 4 / 11</span>
+            <span class="pill pill-navy mono">STEP 4 / 9</span>
             <span class="pill pill-blue mono">① FIND</span>
             <span class="pill pill-common">모든 환경 공통</span>
             <span class="pill pill-gray mono">약 3분</span>
@@ -2524,7 +2516,7 @@ agy"></pre>
       <section class="card card-pad-lg lab-step" data-step="5" id="step-5">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 5 / 11</span>
+            <span class="pill pill-navy mono">STEP 5 / 9</span>
             <span class="pill pill-amber mono">② FIX</span>
             <span class="pill pill-common">모든 환경 공통</span>
             <span class="pill pill-gray mono">약 4분</span>
@@ -2626,7 +2618,7 @@ agy"></pre>
       <section class="card card-pad-lg lab-step" data-step="6" id="step-6">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 6 / 11</span>
+            <span class="pill pill-navy mono">STEP 6 / 9</span>
             <span class="pill pill-green mono">③ REPORT</span>
             <span class="pill pill-common">모든 환경 공통</span>
             <span class="pill pill-gray mono">약 2분</span>
@@ -2686,7 +2678,7 @@ agy"></pre>
       <section class="card card-pad-lg lab-step" data-step="7" id="step-7">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 7 / 11</span>
+            <span class="pill pill-navy mono">STEP 7 / 9</span>
             <span class="pill pill-gray mono">④ OPTION</span>
             <span class="pill pill-common">모든 환경 공통</span>
             <span class="pill pill-gray mono">약 2분 · 선택</span>
@@ -2744,7 +2736,7 @@ agy"></pre>
       <section class="card card-pad-lg lab-step" data-step="8" id="step-8">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 8 / 11</span>
+            <span class="pill pill-navy mono">STEP 8 / 9</span>
             <span class="pill pill-purple mono">3. DEPLOY</span>
             <span class="pill pill-env" data-auto-tpl="1">{{TARGET_LABEL}} 전용</span>
             <span class="pill pill-gray mono" id="step6TimePill">약 8분</span>
@@ -3044,299 +3036,32 @@ echo &quot;https://console.cloud.google.com/traces/explorer?project={{PROJECT_ID
           </details>
         </div>
 
+        <div class="callout callout-green" style="margin-top:16px;">
+          <div class="callout-title">🎉 End-to-End 배포 &amp; 동작 검증 완료</div>
+          <p style="margin-top:4px;">로컬 진단(Step 4) → 항목별 선택 반영(Step 5) → 증적 리포트(Step 6) → 클라우드 배포 및 실제 대화·Eval 검증(Step 8)까지 모두 마쳤습니다.</p>
+          <p style="margin-top:6px;font-size:13px;color:var(--ink-muted);">💡 <strong>참고 · 소스코드 없이 이미 운영 중인 기존 에이전트를 감사하려면?</strong> 별도 제공되는 <a id="step8WorkbenchLink" href="/workbench" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">런타임 진단 Web Workbench (<code>/workbench</code>) ↗</a>에서 배포 JSON만으로 Zero-IAM 감사 및 보완 명령어를 생성할 수 있습니다.</p>
+        </div>
+
         <div class="step-footer">
           <button class="btn btn-subtle" onclick="goToStep(7)">← 이전 (Step 7 · 인프라 BP)</button>
-          <button class="btn btn-primary" onclick="completeAndNext(8)">Step 8 완료하고 Step 9(Runtime Audit)로 이동 →</button>
+          <button class="btn btn-primary" onclick="completeAndNext(8)">Step 8 완료하고 Step 9(Clean-Up · 리소스 정리)로 이동 →</button>
         </div>
       </section>
 
-      <!-- ==================== STEP 9 (4. Runtime Audit: 라이브 점검) ==================== -->
+      <!-- ==================== STEP 9 (Clean-Up) ==================== -->
       <section class="card card-pad-lg lab-step" data-step="9" id="step-9">
         <div class="step-header">
           <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 9 / 11</span>
-            <span class="pill pill-green mono">4. RUNTIME AUDIT</span>
-            <span class="pill pill-env" data-auto-tpl="1">{{TARGET_LABEL}} 전용</span>
-            <span class="pill pill-gray mono">약 6분</span>
-            <h2>Runtime Audit · 라이브 런타임 JSON 점검</h2>
-          </div>
-          <button class="btn btn-subtle btn-sm step-done-btn" onclick="toggleStepDone(9)">✓ 완료 표시</button>
-        </div>
-
-        <p>
-          이제 <strong>Zero-IAM Web Workbench</strong>에서 실제 배포된 <strong data-auto-tpl="1">{{TARGET_LABEL}}</strong> 설정 JSON을
-          <strong>Step-by-Step 위자드</strong>로 점검합니다.
-        </p>
-
-        <h3>9-1. 배포된 실서비스 설정 JSON 추출</h3>
-        <div class="track-only" data-track="cloud_run">
-          <div class="code-wrap">
-            <div class="code-head">
-              <span class="code-label">bash · Cloud Run 서비스 Describe JSON 출력</span>
-              <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
-            </div>
-            <pre class="code-pre" data-tpl="gcloud run services describe {{AGENT_NAME}} \
-  --region={{REGION}} \
-  --project={{PROJECT_ID}} \
-  --format=json"></pre>
-          </div>
-        </div>
-
-        <div class="track-only" data-track="agent_runtime">
-          <div class="code-wrap">
-            <div class="code-head">
-              <span class="code-label">bash · Agent Runtime REST API JSON 조회</span>
-              <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
-            </div>
-            <pre class="code-pre" data-tpl="curl -s \
-  -H &quot;Authorization: Bearer $(gcloud auth print-access-token)&quot; \
-  -H &quot;X-Goog-User-Project: {{PROJECT_ID}}&quot; \
-  &quot;https://{{REGION}}-aiplatform.googleapis.com/v1beta1/projects/{{PROJECT_ID}}/locations/{{REGION}}/reasoningEngines&quot;"></pre>
-          </div>
-        </div>
-
-        <div class="track-only" data-track="gke">
-          <div class="code-wrap">
-            <div class="code-head">
-              <span class="code-label">bash · GKE 워크로드 · 네임스페이스 · CRD · 클러스터 멀티-JSON 일괄 추출 (CRD 미설치 시에도 안전)</span>
-              <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
-            </div>
-            <pre class="code-pre" data-tpl="{
-  kubectl get deployment,pdb,hpa,networkpolicy -n {{AGENT_NAME}} -o json
-  kubectl get ns {{AGENT_NAME}} -o json
-  for r in podmonitoring gateway gcpagentgateway gcpbackend gcpegresspolicy sandboxtemplate workerpool; do
-    kubectl get &quot;$r&quot; -n {{AGENT_NAME}} -o json 2>/dev/null || true
-  done
-  # (선택) 클러스터 모드·Private Nodes·Workload Identity Pool까지 함께 진단하려면 아래 주석 해제:
-  # gcloud container clusters describe {{AGENT_NAME}} --region={{REGION}} --project={{PROJECT_ID}} --format=json
-}"></pre>
-          </div>
-        </div>
-
-        <h3>9-2. Web Workbench 열기 &amp; 위자드 시작</h3>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 16px;">
-          <a id="step7WorkbenchBtn" href="https://prod-ready-workbench-1018407696981.us-central1.run.app/workbench" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <span>🚀 Production-Readiness Web Workbench 열기 ↗</span>
-          </a>
-          <span class="mono" style="font-size:12.5px;color:var(--ink-faint);" id="step7WorkbenchUrlText"></span>
-        </div>
-        <ol>
-          <li>웹 화면(<strong>런타임 JSON 진단 위자드</strong>)에서 <strong>Step 1</strong> 런타임 모드로 <strong data-auto-tpl="1">{{TARGET_LABEL}}</strong>을 선택합니다.</li>
-          <li>복사한 JSON을 붙여넣고(또는 GCP 미배포 시 <strong>[샘플 채우기]</strong> 클릭) <strong><code>[진단 위자드 시작하기]</code></strong>를 누릅니다.</li>
-        </ol>
-
-        <h3>9-3. 위자드 체크포인트 선택 가이드 (<span data-auto-tpl="1">{{TARGET_LABEL}}</span>)</h3>
-        <p style="font-size:13.5px;color:var(--ink-muted);margin:4px 0 8px;">
-          위자드는 프로덕션 체크리스트와 같은 항목 ID(<code>CR-*</code> · <code>AR-*</code> · <code>GKE-*</code>)로 점검합니다. 일반 플랫폼 BP는 점수에서 빠지고 아래 <strong>플랫폼 Skill 참조 권장</strong> 그룹으로 따로 표시됩니다.
-        </p>
-        <div class="track-only" data-track="cloud_run">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>점검 항목</th><th>예상 상태</th><th>실습 추천 선택</th></tr></thead>
-              <tbody>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">CR-RS1</td><td>관리형 영속 세션 저장 (VertexAiSessionService) <em>· 조건부: 멀티턴 대화</em></td><td><span class="pill pill-blue mono">🔵 판단 필요</span></td><td>단일턴은 <strong>Stateless 유지</strong> / 멀티턴은 <code>agentengine://</code> 등 관리형 영속 세션 저장 연결</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">CR-ID1</td><td>인증된 호출만 허용</td><td><span class="pill pill-blue mono">🔵 판단 필요</span></td><td>퍼블릭 서비스는 <strong>퍼블릭 의도</strong> / 사내 전용은 <strong>IAM 인증 호출만 허용</strong></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">CR-ID2</td><td>에이전트 전용 신원 · 최소 권한</td><td><span class="pill pill-green mono">🟢 자동 통과</span></td><td>Step 5에서 전용 최소 권한 SA 구성 확인 완료</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">CR-ID3</td><td>Agent Registry 등록 <em>· Preview</em></td><td><span class="pill pill-amber mono">🟡 보완 권고</span></td><td>Preview 항목 (기본 실습은 안정적인 전용 SA 유지 · 심화에서 <code>CR-ID3</code> 적용 시 🟢 자동 통과)</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">CR-SF1</td><td>Agent Gateway (외부 호출 통제) <em>· Preview · 조건부: MCP·외부 도구 호출</em></td><td><span class="pill pill-purple mono">🟣 거버넌스 확인</span></td><td>외부 도구를 호출한다면 <strong>Agent Gateway for Cloud Run 단계적 도입</strong> 확인</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">CR-DO1</td><td>Cloud Trace · 프롬프트 미기록</td><td><span class="pill pill-green mono">🟢 자동 통과</span></td><td>Step 5에서 <code>NO_CONTENT</code> 반영 완료 <em>(기존 미적용 서비스 진단 시 🟡 보완 권고)</em></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">CR-SF2</td><td>AI 생성 코드 격리 (Cloud Run sandboxes) <em>· Preview · 조건부: AI 생성 코드 실행</em></td><td><span class="pill pill-purple mono">🟣 거버넌스 확인</span></td><td>AI가 만든 코드를 실행한다면 <code>--sandbox-launcher</code>(2세대)로 Cloud Run sandbox에서 실행 (점검·안내만)</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">COMMON-ID1</td><td>사용자 위임 인증 (Agent Identity auth manager) <em>· Preview · 조건부: 사용자 대신 외부 도구 호출</em></td><td><span class="pill pill-purple mono">🟣 거버넌스 확인</span></td><td>사용자 계정으로 Jira·GitHub 등을 호출한다면 정적 API 키·PAT 대신 auth manager auth provider(3-legged OAuth)의 사용자 위임 토큰 사용 — <code>google-adk[agent-identity]</code> (점검·안내만)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="callout callout-amber" style="margin-top:12px;">
-            <div class="callout-title">📚 플랫폼 Skill 참조 권장 (점수 · 위자드 단계 제외)</div>
-            <p style="margin-top:4px;">아래 항목은 배포 설정에서 함께 읽히지만 에이전트가 아닌 워크로드에도 똑같이 적용되는 일반 플랫폼 BP라 판정 점수와 위자드 질문에서 빠지고, 결과 화면의 <strong>"플랫폼 Skill 참조 권장"</strong> 그룹에 정보로만 표시됩니다. <a href="https://github.com/google/skills/tree/main/skills/cloud" target="_blank" rel="noopener noreferrer">플랫폼 스킬</a>로 점검하세요.</p>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>항목</th><th>참조 플랫폼 Skill</th></tr></thead>
-              <tbody>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">PLAT-SCALING</td><td>스케일링 · 콜드스타트 · CPU Always-On</td><td><code>cloud-run-basics</code></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">PLAT-SIZING</td><td>CPU · 메모리 · 동시성 사이징</td><td><code>cloud-run-basics</code></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">PLAT-PROBE</td><td>헬스 프로브 (startup · liveness)</td><td><code>cloud-run-basics</code></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">PLAT-VPC</td><td>Direct VPC Egress (사설 연결)</td><td><code>cloud-run-basics</code> · <code>google-cloud-waf-security</code></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="track-only" data-track="agent_runtime">
-          <div class="callout callout-green" style="margin-bottom:12px;">
-            <div class="callout-title">⚡ 플랫폼 기본 제공 영역은 위자드 상단 배너로 분리 표시됩니다</div>
-            <p style="margin-top:4px;">관리형 헬스체크·오토스케일링, <strong>[AR-RS1]</strong> 관리형 영속 세션 저장(VertexAiSessionService), IAM 인바운드 인증은 플랫폼이 기본 제공하므로 위자드 질문에서 빼고, 아래 운영자 직접 판단 항목만 집중 점검합니다.</p>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>점검 항목</th><th>예상 상태</th><th>실습 추천 선택</th></tr></thead>
-              <tbody>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">AR-ID1</td><td>에이전트 전용 신원 · 최소 권한</td><td><span class="pill pill-green mono">🟢 자동 통과</span></td><td>Agent Identity (SPIFFE ID) 확인 완료</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">AR-ID2</td><td>Agent Registry 등록 <em>· Preview</em></td><td><span class="pill pill-green mono">🟢 자동 통과</span></td><td>Step 8에서 <code>--agent-identity</code>로 배포 완료 <em>(미적용 기존 엔진 진단 시 🟡 보완 권고)</em></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">AR-SF1</td><td>Agent Gateway (외부 호출 통제) <em>· Preview · 조건부: MCP·외부 도구 호출</em></td><td><span class="pill pill-amber mono">🟡 보완 권고</span></td><td><strong>🛠️ Agent Gateway 바인딩</strong> (초기 <code>DRY_RUN</code>으로 HTTP 498 차단 방지)</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">AR-DO1</td><td>프롬프트 미기록</td><td><span class="pill pill-green mono">🟢 자동 통과</span></td><td><code>NO_CONTENT</code> 기본 반영 완료 <em>(미적용 기존 엔진 진단 시 🟡 보완 권고)</em></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">AR-SF2</td><td>AI 생성 코드 격리 (Code Execution) <em>· 조건부: AI 생성 코드 실행</em></td><td><span class="pill pill-blue mono">🔵 판단 필요</span></td><td>AI가 만든 코드를 실행한다면 Agent Platform Code Execution(관리형 샌드박스)에 위임 (점검·안내만)</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">COMMON-ID1</td><td>사용자 위임 인증 (Agent Identity auth manager) <em>· Preview · 조건부: 사용자 대신 외부 도구 호출</em></td><td><span class="pill pill-purple mono">🟣 거버넌스 확인</span></td><td>사용자 계정으로 Jira·GitHub 등을 호출한다면 정적 API 키·PAT 대신 auth manager auth provider(3-legged OAuth)의 사용자 위임 토큰 사용 — <code>google-adk[agent-identity]</code> (점검·안내만)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="callout callout-amber" style="margin-top:12px;">
-            <div class="callout-title">📚 플랫폼 Skill 참조 권장 (점수 · 위자드 단계 제외)</div>
-            <p style="margin-top:4px;">아래 항목은 배포 설정에서 함께 읽히지만 에이전트가 아닌 워크로드에도 똑같이 적용되는 일반 플랫폼 BP라 판정 점수와 위자드 질문에서 빠지고, 결과 화면의 <strong>"플랫폼 Skill 참조 권장"</strong> 그룹에 정보로만 표시됩니다. <a href="https://github.com/google/skills/tree/main/skills/cloud" target="_blank" rel="noopener noreferrer">플랫폼 스킬</a>로 점검하세요.</p>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>항목</th><th>참조 플랫폼 Skill</th></tr></thead>
-              <tbody>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">PLAT-PSCI</td><td>PSC Interface (사설 VPC 접근)</td><td><code>agent-platform-deploy</code> · <code>google-cloud-waf-security</code></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="track-only" data-track="gke">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>점검 항목</th><th>예상 상태</th><th>실습 추천 선택</th></tr></thead>
-              <tbody>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">GKE-RS3</td><td>무중단 종료 (긴 응답 보호)</td><td><span class="pill pill-green mono">🟢 자동 통과</span></td><td>Step 5에서 <code>terminationGracePeriodSeconds: 120</code> + <code>preStop</code> 반영 완료 <em>(기존 미적용 워크로드 진단 시 🟡 보완 권고)</em></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">GKE-RS4</td><td>에이전트 일시정지 · 복원 (Agent Substrate · Agent Sandbox) <em>· 조건부: 자주 일시정지·재개하는 상태 유지형 에이전트</em></td><td><span class="pill pill-blue mono">🔵 판단 필요</span></td><td>세션별 실행 환경을 갖고 자주 일시정지·재개하는 상태 유지형 에이전트면 <strong>Agent Substrate</strong>(권장, GKE Standard &ge; 1.37 · <code>ate.dev/v1</code>) 또는 Agent Sandbox 적용 / 아니면 조건 미해당</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">GKE-RS1</td><td>관리형 영속 세션 저장 (VertexAiSessionService) <em>· 조건부: 멀티턴 대화</em></td><td><span class="pill pill-amber mono">🟡 보완 권고</span></td><td><code>agent_engine_id</code> 미연결 시 🟡 표시 — Stateless는 <strong>현재 유지</strong> / 멀티턴은 <strong>관리형 영속 세션 저장 연동</strong></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">GKE-ID1</td><td>에이전트 전용 신원 · 최소 권한</td><td><span class="pill pill-green mono">🟢 자동 통과</span></td><td>전용 KSA + Workload Identity 확인 완료</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">GKE-ID2</td><td>Agent Registry 등록 <em>· Preview</em></td><td><span class="pill pill-green mono">🟢 자동 통과</span></td><td>Step 5에서 <code>registry.gke.io/functional-type: AGENT</code> 반영 완료 <em>(기존 미적용 워크로드 진단 시 🟡 보완 권고)</em></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">GKE-SF1</td><td>AI 생성 코드 격리 (Agent Substrate · Agent Sandbox) <em>· 조건부: AI 생성 코드 실행</em></td><td><span class="pill pill-blue mono">🔵 판단 필요</span></td><td>GKE Standard &ge; 1.37에서 <strong>Agent Substrate(<code>WorkerPool</code>)</strong> 배포 시 🟢 자동 통과 / 미사용 시 조건 미해당</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">GKE-SF2</td><td>Agent Gateway for GKE (외부 호출 통제) <em>· Preview · 조건부: MCP·외부 도구 호출</em></td><td><span class="pill pill-amber mono">🟡 보완 권고</span></td><td>외부 도구를 호출한다면 <code>GCPAgentGateway</code>/<code>GCPEgressPolicy</code> 적용 (Standard GKE Pods 전용)</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">COMMON-ID1</td><td>사용자 위임 인증 (Agent Identity auth manager) <em>· Preview · 조건부: 사용자 대신 외부 도구 호출</em></td><td><span class="pill pill-purple mono">🟣 거버넌스 확인</span></td><td>사용자 계정으로 Jira·GitHub 등을 호출한다면 정적 API 키·PAT 대신 auth manager auth provider(3-legged OAuth)의 사용자 위임 토큰 사용 — <code>google-adk[agent-identity]</code> (점검·안내만)</td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">GKE-DO1</td><td>Cloud Trace · 프롬프트 미기록</td><td><span class="pill pill-green mono">🟢 자동 통과</span></td><td>Step 5에서 <code>NO_CONTENT</code> + OTel 트레이싱 반영 완료 <em>(기존 미적용 워크로드 진단 시 🟡 보완 권고)</em></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="callout callout-amber" style="margin-top:12px;">
-            <div class="callout-title">📚 플랫폼 Skill 참조 권장 (점수 · 위자드 단계 제외)</div>
-            <p style="margin-top:4px;">아래 항목은 배포 설정에서 함께 읽히지만 에이전트가 아닌 워크로드에도 똑같이 적용되는 일반 플랫폼 BP라 판정 점수와 위자드 질문에서 빠지고, 결과 화면의 <strong>"플랫폼 Skill 참조 권장"</strong> 그룹에 정보로만 표시됩니다. <a href="https://github.com/google/skills/tree/main/skills/cloud" target="_blank" rel="noopener noreferrer">플랫폼 스킬</a>로 점검하세요.</p>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>항목</th><th>참조 플랫폼 Skill</th></tr></thead>
-              <tbody>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">PLAT-HA</td><td>멀티존 분산 · PodDisruptionBudget · HPA</td><td><code>gke-reliability</code> · <code>gke-productionize</code></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">PLAT-SIZING</td><td>Pod CPU / 메모리 Requests·Limits 사이징</td><td><code>gke-productionize</code></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">PLAT-NETPOL</td><td>Private Nodes · NetworkPolicy</td><td><code>gke-networking</code> · <code>gke-workload-security</code></td></tr>
-                <tr><td class="mono" style="font-weight:700;color:var(--accent);">PLAT-PSS</td><td>Pod Security Standards · Non-Root 컨테이너</td><td><code>gke-workload-security</code></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="step-footer">
-          <button class="btn btn-subtle" onclick="goToStep(8)">← 이전 (Step 8)</button>
-          <button class="btn btn-primary" onclick="completeAndNext(9)">Step 9 완료하고 Step 10으로 이동 →</button>
-        </div>
-      </section>
-
-      <!-- ==================== STEP 10 (4. Runtime Audit: 보완 및 최종 재검증) ==================== -->
-      <section class="card card-pad-lg lab-step" data-step="10" id="step-10">
-        <div class="step-header">
-          <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 10 / 11</span>
-            <span class="pill pill-green mono">4. RUNTIME AUDIT</span>
-            <span class="pill pill-env" data-auto-tpl="1">{{TARGET_LABEL}} 전용</span>
-            <span class="pill pill-gray mono">약 5분</span>
-            <h2>Runtime Audit · 보완 명령어 반영 및 최종 재검증</h2>
-          </div>
-          <button class="btn btn-subtle btn-sm step-done-btn" onclick="toggleStepDone(10)">✓ 완료 표시</button>
-        </div>
-
-        <p>
-          위자드 마지막 단계에서 <strong><code>[최종 진단 리포트 생성하기]</code></strong>를 클릭하면,
-          선택한 항목만 조합된 맞춤형 실행 명령어와 <strong>Markdown(<code>.md</code>) 증적 리포트</strong>가 생성됩니다.
-          <em>(Step 5에서 핵심 항목을 이미 반영하고 배포했다면 대부분 <code>🟢 자동 통과</code>로 표시되므로 리포트만 저장하고 바로 Step 11로 넘어가도 됩니다. 아래 명령어는 기존 운영 중인 서비스를 진단했거나 추가 보완 항목을 선택했을 때 실행하는 예시입니다.)</em>
-        </p>
-
-        <h3>10-1. 리포트에서 생성된 맞춤형 업데이트 명령어 실행</h3>
-        <div class="track-only" data-track="cloud_run">
-          <div class="code-wrap">
-            <div class="code-head">
-              <span class="code-label">bash · Cloud Run 맞춤형 업데이트 (CR-DO1 선택 예시)</span>
-              <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
-            </div>
-            <pre class="code-pre" data-tpl="gcloud run services update {{AGENT_NAME}} \
-  --region={{REGION}} \
-  --project={{PROJECT_ID}} \
-  --update-env-vars=&quot;OTEL_SERVICE_NAME={{AGENT_NAME}},OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=NO_CONTENT,OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental&quot;"></pre>
-          </div>
-        </div>
-
-        <div class="track-only" data-track="agent_runtime">
-          <div class="code-wrap">
-            <div class="code-head">
-              <span class="code-label">bash · Agent Runtime 맞춤형 업데이트 (AR-DO1 선택 예시)</span>
-              <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
-            </div>
-            <pre class="code-pre" data-tpl="cd ~/agent-lab/{{AGENT_NAME}}
-agents-cli deploy \
-  --project={{PROJECT_ID}} \
-  --region={{REGION}} \
-  --agent-identity \
-  --update-env-vars=&quot;OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=NO_CONTENT&quot; \
-  --no-confirm-project --no-wait
-
-agents-cli deploy --status"></pre>
-          </div>
-        </div>
-
-        <div class="track-only" data-track="gke">
-          <div class="code-wrap">
-            <div class="code-head">
-              <span class="code-label">bash · GKE 맞춤형 보완 적용 (GKE-RS3 무중단 종료 · GKE-DO1 반영 → GKE-SF1 Substrate / GKE-SF2 Gateway → 멀티-JSON 재검증)</span>
-              <button class="copy-btn" onclick="copyCodeBlock(this)">복사</button>
-            </div>
-            <pre class="code-pre" data-tpl="cd ~/agent-lab/{{AGENT_NAME}}
-# 1) GKE-RS3(terminationGracePeriodSeconds: 120 + preStop) · GKE-DO1(NO_CONTENT)이 반영된 Terraform apply
-TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/terraform/single-project || echo deployment/terraform)
-(cd &quot;$TF_DIR&quot; &amp;&amp; terraform apply -var=&quot;project_id={{PROJECT_ID}}&quot; -var=&quot;region={{REGION}}&quot;)
-
-# 2) (선택 · GKE-SF2 Preview) Standard Pods + GKE >= 1.37.2-gke.1042000 Rapid + 9개 API 준비 시:
-# kubectl label namespace {{AGENT_NAME}} networking.gke.io/dataplane-mode=ambient --overwrite
-# [ -f deployment/k8s/agent-gateway.yaml ] &amp;&amp; kubectl apply -f deployment/k8s/agent-gateway.yaml
-
-# 3) 재검증용 멀티-JSON 추출
-{
-  kubectl get deployment,pdb,hpa,networkpolicy -n {{AGENT_NAME}} -o json
-  kubectl get ns {{AGENT_NAME}} -o json
-  for r in podmonitoring gateway gcpagentgateway gcpbackend gcpegresspolicy sandboxtemplate workerpool; do
-    kubectl get &quot;$r&quot; -n {{AGENT_NAME}} -o json 2>/dev/null || true
-  done
-}"></pre>
-          </div>
-          <p style="font-size:13.5px;color:var(--ink-muted);margin:8px 0 0;">PSS <code>restricted</code> · Non-Root · NetworkPolicy · PDB 같은 클러스터 보안·가용성 설정(<code>PLAT-*</code>)은 위자드 명령어에 포함되지 않습니다. <code>gke-workload-security</code> · <code>gke-reliability</code> 등 <a href="https://github.com/google/skills/tree/main/skills/cloud" target="_blank" rel="noopener noreferrer">플랫폼 스킬</a>로 적용하세요.</p>
-        </div>
-
-        <div class="callout callout-green">
-          <div class="callout-title">🎉 End-to-End 검증 완료</div>
-          <p>반영 후 Step 9의 JSON 조회 명령어를 다시 붙여넣어 모든 검증 항목이 <strong><code>🟢 GREEN</code></strong>인지 확인하고, 우측 상단의 <strong><code>[리포트(.md) 다운로드]</code></strong>로 증적 파일을 저장하세요.</p>
-        </div>
-
-        <div class="step-footer">
-          <button class="btn btn-subtle" onclick="goToStep(9)">← 이전 (Step 9)</button>
-          <button class="btn btn-primary" onclick="completeAndNext(10)">Step 10 완료하고 Step 11로 이동 →</button>
-        </div>
-      </section>
-
-      <!-- ==================== STEP 11 (Clean-Up) ==================== -->
-      <section class="card card-pad-lg lab-step" data-step="11" id="step-11">
-        <div class="step-header">
-          <div class="step-header-left">
-            <span class="pill pill-navy mono">STEP 11 / 11</span>
+            <span class="pill pill-navy mono">STEP 9 / 9</span>
             <span class="pill pill-gray mono">CLEAN-UP</span>
             <span class="pill pill-env" data-auto-tpl="1">{{TARGET_LABEL}} 전용</span>
             <span class="pill pill-gray mono">약 3분</span>
             <h2>Clean-Up · 실습 리소스 정리 &amp; 트러블슈팅 FAQ</h2>
           </div>
-          <button class="btn btn-subtle btn-sm step-done-btn" onclick="toggleStepDone(11)">✓ 완료 표시</button>
+          <button class="btn btn-subtle btn-sm step-done-btn" onclick="toggleStepDone(9)">✓ 완료 표시</button>
         </div>
 
-        <h3>11-1. <span data-auto-tpl="1">{{TARGET_LABEL}}</span> 실습 리소스 삭제 (<code>agy</code> 프롬프트)</h3>
+        <h3>9-1. <span data-auto-tpl="1">{{TARGET_LABEL}}</span> 실습 리소스 삭제 (<code>agy</code> 프롬프트)</h3>
         <p style="font-size:13.5px;color:var(--ink-muted);margin:4px 0 8px;">
           <code>agy</code> 대화창에서 그대로 실습 리소스 정리를 요청할 수 있습니다. <em>(직접 터미널 명령으로 삭제하려면 아래 접이식 메뉴를 펼치세요.)</em>
         </p>
@@ -3414,7 +3139,7 @@ TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/t
           </details>
         </div>
 
-        <h3>11-2. 자주 묻는 질문 &amp; 트러블슈팅 FAQ</h3>
+        <h3>9-2. 자주 묻는 질문 &amp; 트러블슈팅 FAQ</h3>
 
         <details class="faq">
           <summary>Q1. Antigravity CLI에서 <code>/prod-ready-doctor</code> 또는 <code>agent-production-readiness</code>를 찾지 못한다고 나와요.</summary>
@@ -3438,14 +3163,7 @@ TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/t
         </details>
 
         <details class="faq">
-          <summary>Q4. 터미널에서 복사한 JSON을 붙여넣을 때 줄바꿈이 깨져도 되나요?</summary>
-          <div class="faq-body">
-            <p>네, Web Workbench 백엔드가 터미널 하드 줄바꿈으로 <code>@sha256:...</code> 중간에 들어간 제어문자를 자동으로 정규화하여 파싱하며, GKE의 멀티-JSON 스트림(<code>kubectl get ... -o json</code> 여러 개 연결)도 자동 병합합니다.</p>
-          </div>
-        </details>
-
-        <details class="faq">
-          <summary>Q5. (GKE) <code>agent-substrate.yaml</code> / <code>agent-gateway.yaml</code> 적용 시 CRD 없음 오류나 Autopilot 충돌이 발생합니다.</summary>
+          <summary>Q4. (GKE) <code>agent-substrate.yaml</code> / <code>agent-gateway.yaml</code> 적용 시 CRD 없음 오류나 Autopilot 충돌이 발생합니다.</summary>
           <div class="faq-body">
             <ul style="margin:6px 0 0 18px;">
               <li><strong>Agent Substrate + Autopilot 충돌</strong>: <code>Agent Substrate</code>(<code>ate.dev/v1</code>)는 <strong>GKE Standard &ge; 1.37 (Rapid · Dataplane V2 · 균일 x86 노드)</strong> 전용입니다. Step 5 심화 체험에서 <code>gke_cluster_mode="standard"</code> + <code>agent_substrate</code>로 적용하면 Terraform이 자동으로 Standard &ge; 1.37 클러스터로 전환됩니다. (Autopilot을 유지하려면 <code>Agent Sandbox</code>를 사용하세요.)</li>
@@ -3456,7 +3174,7 @@ TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/t
         </details>
 
         <div class="step-footer">
-          <button class="btn btn-subtle" onclick="goToStep(10)">← 이전 (Step 10)</button>
+          <button class="btn btn-subtle" onclick="goToStep(8)">← 이전 (Step 8 · 배포)</button>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-subtle" onclick="goToStep(0)">← 다른 배포 환경 체험하기 (Step 0)</button>
             <button class="btn btn-green" onclick="markAllComplete()">🎉 실습 완료 처리</button>
@@ -3468,7 +3186,7 @@ TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/t
   </div>
 
   <script>
-    // Step 0 chooses the deployment environment (hidden on Steps 1–11); `env: true` steps show only the selected environment's content.
+    // Step 0 chooses the deployment environment (hidden on Steps 1–9); `env: true` steps show only the selected environment's content.
     const STEPS_META = [
       { id: 0, code: "0", title: "배포 환경 선택", time: "1분", group: "setup", env: false },
       { id: 1, code: "1", title: "실습 환경 준비", time: "5분", group: "setup", env: true },
@@ -3478,10 +3196,8 @@ TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/t
       { id: 5, code: "5", title: "② 선택 · 순차 반영 (Fix)", time: "4분", group: "readiness", env: false },
       { id: 6, code: "6", title: "③ 재검사 · 리포트 (Report)", time: "2분", group: "readiness", env: false },
       { id: 7, code: "7", title: "④ 인프라 BP (Option)", time: "2분", group: "readiness", env: false },
-      { id: 8, code: "8", title: "Deploy · 클라우드 배포", time: "8분", group: "readiness", env: true },
-      { id: 9, code: "9", title: "Runtime Audit · 라이브 점검", time: "6분", group: "readiness", env: true },
-      { id: 10, code: "10", title: "Runtime Audit · 보완 및 재검증", time: "5분", group: "readiness", env: true },
-      { id: 11, code: "11", title: "Clean-Up · 리소스 정리 & FAQ", time: "3분", group: "cleanup", env: true },
+      { id: 8, code: "8", title: "Deploy · 클라우드 배포 및 검증", time: "8분", group: "readiness", env: true },
+      { id: 9, code: "9", title: "Clean-Up · 리소스 정리 & FAQ", time: "3분", group: "cleanup", env: true },
     ];
 
     const TRACKS = {
@@ -3579,10 +3295,10 @@ TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/t
       engineId: "1234567890123456789",
     };
 
-    const STORAGE_KEY = "prod_ready_hands_on_lab_v8"; // v8: Step 0 environment picker (hidden on Steps 1–11), 12 steps (0–11)
+    const STORAGE_KEY = "prod_ready_hands_on_lab_v8"; // v8: Step 0 environment picker (hidden on Steps 1–9), 10 steps (0–9)
 
     let state = {
-      pageMode: "workspace", // Step 0 is the environment picker; Steps 1–11 lock in the selected environment
+      pageMode: "workspace", // Step 0 is the environment picker; Steps 1–9 lock in the selected environment
       track: "agent_runtime",
       trackChosen: false,
       previewTrack: "agent_runtime",
@@ -3662,11 +3378,9 @@ TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/t
 
       const WORKBENCH_APP_URL = `${wb}/workbench`;
       const topLink = document.getElementById("topWorkbenchLink");
-      const step7Btn = document.getElementById("step7WorkbenchBtn");
-      const step7Txt = document.getElementById("step7WorkbenchUrlText");
+      const step8WbLink = document.getElementById("step8WorkbenchLink");
       if (topLink) topLink.href = WORKBENCH_APP_URL;
-      if (step7Btn) step7Btn.href = WORKBENCH_APP_URL;
-      if (step7Txt) step7Txt.textContent = WORKBENCH_APP_URL;
+      if (step8WbLink) step8WbLink.href = WORKBENCH_APP_URL;
     }
 
     function validateProjectIdInput() {
@@ -3906,16 +3620,15 @@ TF_DIR=$([ -d deployment/terraform/single-project ] &amp;&amp; echo deployment/t
     function renderStagePipeline() {
       const tr = TRACKS[state.track];
       const deploySub = document.getElementById("pipelineDeploySub");
-      if (deploySub) deploySub.textContent = `${tr.shortLabel} 배포`;
+      if (deploySub) deploySub.textContent = `${tr.shortLabel} 배포 · 검증`;
 
       const stageStepMap = {
         setup: [0, 1, 2, 3],
         scanning: [4],
         remediation: [5, 6, 7],
         deploy: [8],
-        runtime_audit: [9, 10],
       };
-      const defaultNum = { setup: "0", scanning: "1", remediation: "2", deploy: "3", runtime_audit: "4" };
+      const defaultNum = { setup: "0", scanning: "1", remediation: "2", deploy: "3" };
 
       document.querySelectorAll("#stagePipelineBar .stage-node").forEach(btn => {
         const key = btn.getAttribute("data-stage");

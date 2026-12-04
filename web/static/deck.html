@@ -1226,111 +1226,94 @@
   .f6-dlink .dt { font-size: 17.5px; font-weight: 700; color: #FFFFFF; }
   .f6-dlink .dd { font-size: 13px; color: #94A3B8; line-height: 1.35; }
 
-  /* ---------- Slide BG : Visual Story Flow Banner + 4 Causal Cards (Zero Void) ---------- */
+  /* ---------- Slide 01 (#pagebg) : Editorial 3-Gap Story + Obsidian Monolith ---------- */
   #pagebg {
-    background: radial-gradient(circle at 8% 14%, rgba(66,133,244,.07) 0%, rgba(255,255,255,0) 40%), #FAFBFD;
+    background: radial-gradient(circle at 8% 14%, rgba(66,133,244,.075) 0%, rgba(255,255,255,0) 40%),
+                radial-gradient(circle at 92% 86%, rgba(52,168,83,.06) 0%, rgba(255,255,255,0) 38%),
+                #FAFBFD;
   }
-  .bg-main {
-    display: flex; flex-direction: column; gap: 18px; margin: auto 0;
+  .bg-subline {
+    margin: 8px 0 0; font-size: 17.5px; color: var(--grey-700); line-height: 1.45;
   }
-  /* Top Story Flow Diagram (100% crisp vector + real labels) */
-  .bg-flow {
-    display: grid; grid-template-columns: 1.25fr 34px 1.05fr 34px 1.15fr; gap: 8px; align-items: stretch;
-    padding: 18px 20px; border-radius: 20px; background: #FFFFFF;
-    border: 1px solid #DCE5F2; box-shadow: 0 12px 28px -18px rgba(13,43,94,.16);
+  .bg-subline b { color: var(--navy); }
+  .bg-split {
+    display: grid; grid-template-columns: 1.24fr 0.96fr; gap: 26px; margin: auto 0; align-items: stretch;
   }
-  .bg-fnode {
-    border-radius: 14px; padding: 14px 16px; background: #F8FAFE; border: 1px solid #E2E8F0;
-    display: flex; flex-direction: column; gap: 10px;
+  .bg-left {
+    display: flex; flex-direction: column; gap: 15px; justify-content: center;
   }
-  .bg-fnode.fn-dark {
-    background: linear-gradient(155deg, #131F36 0%, #0B1222 100%); border-color: rgba(138,180,248,.28); color: #F8FAFC;
+  .bg-card {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start;
+    padding: 21px 25px; border-radius: 20px; background: #FFFFFF;
+    border: 1px solid #E2E8F0; border-left: 5px solid var(--g-red);
+    box-shadow: 0 12px 28px -18px rgba(13,43,94,.18);
   }
-  .bg-fnode-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .6px; color: var(--blue-d);
+  .bg-card.c-blue { border-left-color: var(--blue); }
+  .bg-card.c-amb  { border-left-color: var(--yellow); }
+  .bg-wm {
+    position: absolute; right: 22px; top: 14px;
+    font-family: var(--mono); font-size: 48px; font-weight: 700;
+    color: rgba(13,43,94,.05); line-height: 1; pointer-events: none;
   }
-  .bg-fnode.fn-dark .bg-fnode-head { color: #8AB4F8; }
-  .bg-fnode-head .tag-r {
-    background: var(--red-50); color: var(--red-d); padding: 2px 8px; border-radius: 999px; font-size: 10.5px;
+  .bg-ico {
+    width: 56px; height: 56px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--red-50); color: var(--red); flex-shrink: 0;
   }
-  .bg-fnode.fn-dark .bg-fnode-head .tag-g {
-    background: rgba(52,168,83,.22); color: #81C995; padding: 2px 8px; border-radius: 999px; font-size: 10.5px;
+  .bg-card.c-blue .bg-ico { background: var(--blue-50); color: var(--blue); }
+  .bg-card.c-amb  .bg-ico { background: var(--yellow-50); color: var(--yellow-d); }
+  .bg-eyebrow {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .7px;
+    color: var(--red-d); text-transform: uppercase; margin-bottom: 4px;
   }
-  .bg-mini6 {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  .bg-card.c-blue .bg-eyebrow { color: var(--blue-d); }
+  .bg-card.c-amb  .bg-eyebrow { color: var(--yellow-d); }
+  .bg-title {
+    font-size: 20.5px; font-weight: 700; color: var(--navy); letter-spacing: -.4px;
+    line-height: 1.25; margin-bottom: 6px;
   }
-  .bg-mini6 span {
-    background: #FFFFFF; border: 1px solid #DCE5F2; border-radius: 8px; padding: 6px 7px;
-    font-size: 11.8px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.25;
+  .bg-desc { font-size: 14.8px; color: var(--grey-800); line-height: 1.48; margin: 0; }
+  .bg-desc em { font-style: normal; color: var(--grey-700); }
+  .bg-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .bg-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; border-radius: 8px; background: #F4F7FC;
+    border: 1px solid #E2E8F0; font-size: 12.6px; font-weight: 600; color: var(--navy);
   }
-  .bg-mini6 span small { display: block; font-size: 10px; font-weight: 500; color: var(--grey-600); margin-top: 2px; }
-  .bg-res-bar {
-    display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 10px;
-    border-radius: 8px; background: #E8F0FE; font-size: 11.5px; font-weight: 700; color: var(--blue-d);
+  .bg-chip img { width: 16px; height: 16px; object-fit: contain; }
+  .bg-m-stack {
+    display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
   }
-  .bg-rt-list { display: flex; flex-direction: column; gap: 7px; flex: 1; justify-content: center; }
-  .bg-rt-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 7px 10px; border-radius: 9px; background: #FFFFFF; border: 1px solid #E2E8F0;
-    font-size: 12.5px; font-weight: 700; color: var(--navy);
+  .bg-m-top {
+    padding: 13px 16px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(66,133,244,.32) 0%, rgba(52,168,83,.22) 100%);
+    border: 1px solid rgba(138,180,248,.5);
   }
-  .bg-rt-row .l { display: inline-flex; align-items: center; gap: 7px; }
-  .bg-rt-row img { width: 18px; height: 18px; object-fit: contain; }
-  .bg-rt-row small { font-size: 11px; font-weight: 600; color: var(--grey-700); }
-  .bg-layer-stack { display: flex; flex-direction: column; gap: 7px; flex: 1; justify-content: center; }
-  .bg-layer-top {
-    padding: 9px 12px; border-radius: 10px; background: rgba(66,133,244,.22); border: 1px solid rgba(138,180,248,.45);
-    font-size: 13px; font-weight: 700; color: #FFFFFF; line-height: 1.35;
-  }
-  .bg-layer-top small { display: block; font-size: 11.2px; font-weight: 500; color: #CBD5E1; margin-top: 2px; }
-  .bg-layer-base {
-    padding: 7px 12px; border-radius: 9px; background: rgba(255,255,255,.07); border: 1px dashed rgba(255,255,255,.22);
-    font-size: 12px; color: #CBD5E1; display: flex; align-items: center; justify-content: space-between;
-  }
-  .bg-layer-base code { font-family: var(--mono); color: #81C995; font-weight: 700; }
-  .bg-arrow {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    color: var(--blue); font-size: 20px; font-weight: 700;
-  }
-  .bg-arrow span { font-size: 10px; font-weight: 700; color: var(--grey-600); text-align: center; line-height: 1.2; }
-
-  /* Bottom 4 Causal Cards (Zero Void) */
-  .bg-cols4 {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch;
-  }
-  .bg-step-card {
-    position: relative; overflow: hidden; border-radius: 18px; padding: 18px 20px 16px;
-    background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 4px solid var(--blue);
-    box-shadow: 0 10px 26px -18px rgba(13,43,94,.16);
-    display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
-  }
-  .bg-step-card.c-g { border-top-color: var(--green); }
-  .bg-step-card.c-y { border-top-color: var(--yellow); }
-  .bg-step-card.c-r { border-top-color: var(--red); }
-  .bg-step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .bg-step-num { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--blue); line-height: 1; }
-  .bg-step-card.c-g .bg-step-num { color: var(--green); }
-  .bg-step-card.c-y .bg-step-num { color: #E37400; }
-  .bg-step-card.c-r .bg-step-num { color: var(--red); }
-  .bg-step-tag {
+  .bg-m-top-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .bg-m-top b { font-size: 16px; color: #FFFFFF; }
+  .bg-m-badge {
     font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    background: var(--blue-50); color: var(--blue-d);
+    background: rgba(129,201,149,.22); color: #81C995;
   }
-  .bg-step-card.c-g .bg-step-tag { background: var(--green-50); color: var(--green-d); }
-  .bg-step-card.c-y .bg-step-tag { background: var(--yellow-50); color: #9A5400; }
-  .bg-step-card.c-r .bg-step-tag { background: var(--red-50); color: var(--red-d); }
-  .bg-step-title { font-size: 17.5px; font-weight: 700; color: var(--navy); letter-spacing: -.3px; line-height: 1.25; }
-  .bg-step-desc { font-size: 13.5px; color: var(--grey-700); line-height: 1.45; margin: 0; }
-  .bg-kv-list {
-    display: flex; flex-direction: column; gap: 6px; padding-top: 9px; border-top: 1px solid #F1F5F9;
+  .bg-m-top small { display: block; font-size: 13px; color: #E2E8F0; margin-top: 4px; }
+  .bg-m-conn {
+    text-align: center; font-family: var(--mono); font-size: 11.5px; color: #8AB4F8; letter-spacing: .4px;
   }
-  .bg-kv {
-    padding: 6px 9px; border-radius: 8px; background: #F8FAFD; font-size: 12.2px; color: var(--grey-800); line-height: 1.35;
+  .bg-m-base {
+    padding: 10px 15px; border-radius: 11px; background: rgba(255,255,255,.06);
+    border: 1px dashed rgba(255,255,255,.22);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .bg-kv b { color: var(--navy); margin-right: 4px; }
-  .bg-step-card.c-r .bg-kv { background: #FDF3F2; }
-  .bg-step-card.c-r .bg-kv b { color: var(--red-d); }
+  .bg-m-base span { font-size: 13.5px; color: #CBD5E1; font-weight: 500; }
+  .bg-m-base code {
+    font-family: var(--mono); font-size: 12.2px; font-weight: 700; color: #8AB4F8;
+    background: rgba(138,180,248,.14); padding: 3px 9px; border-radius: 6px;
+  }
+  #pagebg .f4-m-kicker { color: #81C995; }
+  #pagebg .f4-sec-list span.grn { color: #81C995; background: rgba(129,201,149,.14); }
+  #pagebg .f4-monolith code { background: rgba(138,180,248,.16); color: #93C5FD; }
 
   /* ---------- Slide Plugin : Tight Structured Split (Zero Hollow Void) ---------- */
   #pageplugin {
@@ -1499,104 +1482,95 @@
   <section class="slide" id="pagebg">
     <div class="ed-wrap">
       <div>
-        <div class="ed-kicker"><span class="dot4"><i></i><i></i><i></i><i></i></span>01 · BACKGROUND</div>
+        <div class="ed-kicker"><span class="dot4"><i></i><i></i><i></i><i></i></span>01 · WHY THIS PLATFORM</div>
         <div class="ed-h1">왜 <strong>Production Ready Agent Platform</strong>을 만들었는가</div>
+        <p class="bg-subline">에이전트 개발은 쉬워졌지만, <b>프로토타입에서 상용 운영으로 넘어가는 마지막 1마일</b>이 비어 있었습니다.</p>
       </div>
 
-      <div class="bg-main">
-        <!-- Top Visual Architecture Story Flow (Crisp, Immediately Scannable) -->
-        <div class="bg-flow rvbox">
-          <!-- Stage 1: 6 AIOps Agents -->
-          <div class="bg-fnode">
-            <div class="bg-fnode-head"><span>STEP 1 · 6대 AIOPS AGENT PoC</span><span class="tag-r">PoC ≠ PROD</span></div>
-            <div class="bg-mini6">
-              <span>⚡ Incident<small>장애 원인</small></span>
-              <span>🛡️ Change<small>변경 리스크</small></span>
-              <span>🔎 Code<small>PR 리뷰</small></span>
-              <span>☁️ GCP<small>인프라·DB</small></span>
-              <span>☸️ K8S<small>클러스터</small></span>
-              <span>📊 SRE<small>SLO·로그</small></span>
+      <div class="bg-split">
+        <!-- Left: 3 Universal Structural Gaps -->
+        <div class="bg-left">
+          <div class="bg-card rvbox">
+            <span class="bg-wm" aria-hidden="true">01</span>
+            <div class="bg-ico" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </div>
-            <div class="bg-res-bar">직접 접근: Cloud SQL · GKE · BigQuery · 인프라 코드</div>
-          </div>
-
-          <div class="bg-arrow" aria-hidden="true">→<span>런타임<br/>분산</span></div>
-
-          <!-- Stage 2: 3 Runtimes -->
-          <div class="bg-fnode">
-            <div class="bg-fnode-head"><span>STEP 2 · 3대 런타임 현실</span></div>
-            <div class="bg-rt-list">
-              <div class="bg-rt-row"><span class="l"><img src="/static/icons/agent-runtime.png" alt="Agent Runtime" width="18" height="18">Agent Runtime</span><small>표준 · 대화형</small></div>
-              <div class="bg-rt-row"><span class="l"><img src="/static/icons/cloud-run.png" alt="Cloud Run" width="18" height="18">Cloud Run</span><small>Ambient · API</small></div>
-              <div class="bg-rt-row"><span class="l"><img src="/static/icons/gke.png" alt="GKE" width="18" height="18">GKE</span><small>K8s · 코드 격리</small></div>
+            <div>
+              <div class="bg-eyebrow">GAP 01 · PoC ≠ PRODUCTION</div>
+              <div class="bg-title">운영 데이터에 붙는 순간, 에이전트도 상용 App 기준을 요구받는다</div>
+              <p class="bg-desc">로컬 PoC는 며칠이면 동작하지만, 운영 DB·클러스터·사내 API에 연결되는 순간 최소 권한 IAM · 세션 영속화 · 프롬프트 비식별 · 품질 게이트가 필수가 됩니다. <em>(사내 6종 AIOps 에이전트 상용화 과정에서 직접 체감)</em></p>
             </div>
           </div>
 
-          <div class="bg-arrow" aria-hidden="true">→<span>보완<br/>레이어</span></div>
+          <div class="bg-card c-blue rvbox">
+            <span class="bg-wm" aria-hidden="true">02</span>
+            <div class="bg-ico" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <div>
+              <div class="bg-eyebrow">GAP 02 · WHY NOT AGENT RUNTIME ONLY?</div>
+              <div class="bg-title">무조건 Agent Runtime만 쓸 수 없다 — Cloud Run · GKE 선택이 불가피</div>
+              <p class="bg-desc"><b>Ambient Agent</b>(이벤트·Pub/Sub 트리거)나 <b>독립 MCP 서버</b>는 Agent Runtime에 올릴 수 없고, 코드 격리·기존 K8s 요건도 별도 환경이 필요합니다. Cloud Run·GKE를 함께 쓰는 순간 환경별 보안·운영 기준이 파편화됩니다.</p>
+              <div class="bg-chips">
+                <span class="bg-chip"><img src="/static/icons/agent-runtime.png" alt="Agent Runtime" width="16" height="16">Agent Runtime · 대화형 관리</span>
+                <span class="bg-chip"><img src="/static/icons/cloud-run.png" alt="Cloud Run" width="16" height="16">Cloud Run · Ambient Agent · MCP 서버</span>
+                <span class="bg-chip"><img src="/static/icons/gke.png" alt="GKE" width="16" height="16">GKE · K8s 표준 · 코드 격리 · GPU</span>
+              </div>
+            </div>
+          </div>
 
-          <!-- Stage 3: Solution Layer -->
-          <div class="bg-fnode fn-dark">
-            <div class="bg-fnode-head"><span>STEP 3 · 상용 전환 해법</span><span class="tag-g">PROD READY</span></div>
-            <div class="bg-layer-stack">
-              <div class="bg-layer-top">
-                Production Ready Agent Platform
-                <small>CR·GKE 보안/운영 공백 + 상용 App 기준 표준화</small>
-              </div>
-              <div class="bg-layer-base">
-                <span>Day-1 스캐폴딩 · 배포 기반</span>
-                <code>agents-cli</code>
-              </div>
+          <div class="bg-card c-amb rvbox">
+            <span class="bg-wm" aria-hidden="true">03</span>
+            <div class="bg-ico" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+            </div>
+            <div>
+              <div class="bg-eyebrow">GAP 03 · BEYOND DAY-1 SCAFFOLDING</div>
+              <div class="bg-title"><code>agents-cli</code> 이후, Day-2 상용 기준은 여전히 개발자 몫이다</div>
+              <p class="bg-desc"><code>agents-cli</code>는 Day-1 생성·배포를 빠르게 열어주지만, Cloud Run·GKE의 영속 세션, 무중단 종료, <code>NO_CONTENT</code>, CI/CD 평가 차단 게이트까지 자동으로 채워주지는 않습니다.</p>
             </div>
           </div>
         </div>
 
-        <!-- Bottom 4 Causal Story Cards (01 -> 02 -> 03 -> 04) -->
-        <div class="bg-cols4">
-          <div class="bg-step-card rvbox">
-            <div class="bg-step-top"><span class="bg-step-num">01</span><span class="bg-step-tag">출발점</span></div>
-            <div class="bg-step-title">6대 AIOps PoC → PROD</div>
-            <p class="bg-step-desc">운영 DB·클러스터에 직접 접근하는 에이전트를 상용 전환하며 뚜렷한 Gap 체감</p>
-            <div class="bg-kv-list">
-              <div class="bg-kv"><b>접근 대상</b> Cloud SQL · GKE · BigQuery</div>
-              <div class="bg-kv"><b>현장 교훈</b> PoC 동작 검증 ≠ PROD 준비</div>
+        <!-- Right: Obsidian Monolith (Same Signature Component as Slide 04 / 06) -->
+        <div class="f4-monolith rvbox">
+          <span class="f4-wm" aria-hidden="true">01</span>
+          <div>
+            <div class="f4-m-kicker">OUR ANSWER · THE MISSING PRODUCTION LAYER</div>
+            <div class="f4-m-title"><code>agents-cli</code> 위의 상용 전환 레이어</div>
+            <p class="f4-m-sub">기존 <code>app/agent.py</code>와 <code>agents-cli</code>를 대체하지 않고, 3대 환경의 상용 공백만 표준화·자동화합니다.</p>
+          </div>
+
+          <div class="bg-m-stack">
+            <div class="bg-m-top">
+              <div class="bg-m-top-head">
+                <b>Production Ready Agent Platform</b>
+                <span class="bg-m-badge">DAY-2 STANDARD</span>
+              </div>
+              <small>31개 체크리스트 · Antigravity Plugin 자동 보완 · Zero-IAM 감사</small>
+            </div>
+            <div class="bg-m-conn">▲ 위에서 상용 보안 · 상태 · 평가 · 관측 공백 보완</div>
+            <div class="bg-m-base">
+              <span>Day-1 스캐폴딩 · 로컬 실행 · 배포 기반</span>
+              <code>agents-cli + ADK</code>
             </div>
           </div>
 
-          <div class="bg-step-card c-g rvbox">
-            <div class="bg-step-top"><span class="bg-step-num">02</span><span class="bg-step-tag">현실</span></div>
-            <div class="bg-step-title">모든 에이전트가 AR은 아니다</div>
-            <p class="bg-step-desc">트리거·인증·격리 요건에 따라 3대 런타임으로 분산 배포하는 것이 불가피</p>
-            <div class="bg-kv-list">
-              <div class="bg-kv"><b>Cloud Run</b> Monitoring→Pub/Sub Push Ambient</div>
-              <div class="bg-kv"><b>GKE</b> 기존 K8s 표준 · 네트워크/코드 격리</div>
-            </div>
-          </div>
+          <ul class="f4-sec-list">
+            <li><b>에이전트 로직 불변 원칙</b><span class="grn">app/agent.py 유지</span></li>
+            <li><b>3대 환경 단일 상용 기준</b><span>AR · Cloud Run · GKE</span></li>
+            <li><b>대화형 Diff 승인 자동화</b><span class="pv">/prod-ready-scan · fix</span></li>
+          </ul>
 
-          <div class="bg-step-card c-y rvbox">
-            <div class="bg-step-top"><span class="bg-step-num">03</span><span class="bg-step-tag">본질</span></div>
-            <div class="bg-step-title">에이전트도 하나의 App</div>
-            <p class="bg-step-desc">CR·GKE 선택 순간 일반 상용 App 심사 기준까지 동일 요구 — AI 팀 수동 대응 한계</p>
-            <div class="bg-kv-list">
-              <div class="bg-kv"><b>전 주기</b> VPC·Non-Root · Terraform · 프로브</div>
-              <div class="bg-kv"><b>Day-2</b> Trace·메트릭 · SLO 알림 · 복구</div>
-            </div>
-          </div>
-
-          <div class="bg-step-card c-r rvbox">
-            <div class="bg-step-top"><span class="bg-step-num">04</span><span class="bg-step-tag">보완 레이어</span></div>
-            <div class="bg-step-title">agents-cli 이후의 공백</div>
-            <p class="bg-step-desc"><code>agents-cli</code> 대체가 아닌, 위에서 Cloud Run·GKE 상용 공백을 메우는 레이어</p>
-            <div class="bg-kv-list">
-              <div class="bg-kv"><b>보안</b> 최소 IAM · Identity · Registry · AGW</div>
-              <div class="bg-kv"><b>운영</b> 세션·Memory · NO_CONTENT · Eval 게이트</div>
-            </div>
+          <div class="f4-rule">
+            <b>핵심 목표:</b> AI 팀은 <b>에이전트의 지능과 비즈니스 로직</b>에 집중하고, 반복적인 상용화 기준(보안 · 상태 · 평가 · 관측)은 플랫폼이 일관되게 보장합니다.
           </div>
         </div>
       </div>
 
       <div class="ed-foot">
-        <span class="ed-foot-note"><b>PoC 성공 ≠ 상용 운영 준비 완료</b> — <code>agents-cli</code> 위에서 3대 환경 상용화 기준과 인프라 BP를 표준화합니다.</span>
-        <span class="jump-app" data-goto="page1" tabindex="0">02 · 왜 지금인가? →</span>
+        <span class="ed-foot-note"><b>PoC 성공 ≠ 상용 운영 준비 완료</b> — <code>agents-cli</code>로 시작하고, Production Ready Agent Platform으로 상용화합니다.</span>
+        <span class="jump-app" data-goto="page1" tabindex="0">02 · 왜 상용 운영은 다른가? →</span>
       </div>
     </div>
   </section>
